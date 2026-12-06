@@ -2134,8 +2134,9 @@ async function loadMyProfile() {
     if (insertError) console.error(insertError);
   }
 
-  renderLoggedIn();
-  await syncDiscordRole();
+ renderLoggedIn();
+await syncDiscordRole();
+await loadMyDiscordBadge();
 }
 
 function renderLoggedIn() {
