@@ -1,0 +1,2586 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "SYRANO SMP",
+  "alternateName": "SYRANO",
+  "url": "https://syranoo.github.io/syrano/"
+}
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090708">
+<title>SYRANO SMP | Minecraft Java & Bedrock Sunucusu</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="SYRANO SMP; Minecraft Java ve Bedrock oyuncularını bir araya getiren topluluk sunucusu. Sunucu özelliklerini, marketi, sıralamayı ve Discord topluluğunu keşfet.">
+<meta name="keywords" content="SYRANO, SYRANO SMP, Syrano Minecraft, Minecraft SMP, Minecraft Java, Minecraft Bedrock, Türk Minecraft sunucusu">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://syranoo.github.io/syrano/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="SYRANO SMP">
+<meta property="og:title" content="SYRANO SMP | Minecraft Java & Bedrock Sunucusu">
+<meta property="og:description" content="Minecraft maceranı SYRANO SMP topluluğunda başlat.">
+<meta property="og:url" content="https://syranoo.github.io/syrano/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SYRANO SMP">
+<meta name="twitter:description" content="Minecraft Java ve Bedrock topluluk sunucusu.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "SYRANO SMP",
+  "alternateName": ["SYRANO", "Syrano Minecraft"],
+  "url": "https://syranoo.github.io/syrano/",
+  "inLanguage": "tr-TR",
+  "description": "Minecraft Java ve Bedrock oyuncularını bir araya getiren SYRANO SMP topluluk sitesi."
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+  --bg:#070b18;
+  --panel:rgba(15,23,46,.78);
+  --panel2:#111b35;
+  --blue:#168cff;
+  --pink:#ff4db8;
+  --cyan:#42d9ff;
+  --electric:#75e5ff;
+  --text:#f5f7ff;
+  --muted:#9aa8c5;
+  --line:rgba(130,170,255,.15);
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  font-family:Inter,Arial,sans-serif;
+  background:var(--bg);color:var(--text);
+  overflow-x:hidden;min-height:100vh;
+}
+body:before{
+  content:"";position:fixed;inset:-50%;z-index:-2;
+  background:conic-gradient(from 0deg,rgba(22,140,255,.18),rgba(66,217,255,.13),rgba(255,77,184,.17),rgba(22,140,255,.18));
+  filter:blur(100px);animation:rainbow 22s linear infinite;
+}
+body:after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 15% 20%,rgba(22,140,255,.13),transparent 35%),
+  radial-gradient(ellipse at 85% 45%,rgba(255,77,184,.11),transparent 35%),
+  linear-gradient(180deg,rgba(7,11,24,.75),rgba(7,11,24,.94));
+}
+@keyframes rainbow{to{transform:rotate(360deg)}}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.container{width:min(1160px,92%);margin:auto}
+.muted{color:var(--muted)}
+.gradient-text{
+  background:linear-gradient(100deg,var(--cyan),var(--blue),var(--pink));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.glass{
+  background:var(--panel);border:1px solid var(--line);
+  backdrop-filter:blur(18px);border-radius:var(--radius);
+  box-shadow:0 15px 60px rgba(0,0,0,.22);
+}
+.btn{
+  border:0;border-radius:12px;padding:13px 19px;
+  font-weight:800;color:white;
+  background:linear-gradient(110deg,var(--blue),var(--pink));
+  transition:.25s;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn:hover{transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 10px 30px #168cff40}
+.btn.secondary{background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.btn.cyan{background:linear-gradient(110deg,#087dce,var(--cyan));color:#04111d}
+header{
+  position:fixed;top:0;left:0;width:100%;z-index:20;
+  background:rgba(7,11,24,.78);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
+}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:900;letter-spacing:1px}
+.brand-icon{
+  width:39px;height:39px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--blue),var(--pink));
+  box-shadow:0 0 25px #168cff55;font-weight:900
+}
+.navlinks{display:flex;align-items:center;gap:24px}
+.navlinks a{font-size:13px;color:#b8c5df;font-weight:700;transition:.2s}
+.navlinks a:hover{color:var(--cyan)}
+.nav-actions{display:flex;gap:9px;align-items:center}
+.menu-btn{display:none;background:none;color:white;border:0;font-size:25px}
+.hero{padding:160px 0 90px;min-height:700px;display:flex;align-items:center;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:45px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;padding:9px 13px;
+  border:1px solid #42d9ff44;background:#42d9ff0d;border-radius:30px;
+  color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:2px
+}
+.dot{width:7px;height:7px;background:#42d9ff;border-radius:50%;box-shadow:0 0 12px #42d9ff}
+.hero h1{font-size:clamp(48px,7vw,88px);line-height:.99;letter-spacing:-5px;margin:25px 0}
+.hero p{max-width:590px;color:#aab8d2;line-height:1.9;font-size:15px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-card{padding:27px;position:relative;overflow:hidden}
+.hero-card:before{
+  content:"";position:absolute;width:220px;height:220px;border-radius:50%;
+  background:#168cff33;filter:blur(60px);right:-60px;top:-60px
+}
+.server-label{font-size:11px;color:var(--cyan);letter-spacing:2px;font-weight:900}
+.server-name{font-size:30px;font-weight:900;margin:14px 0 5px}
+.server-ip{
+  padding:14px;margin:22px 0;background:#070d20;border:1px solid var(--line);
+  border-radius:12px;display:flex;justify-content:space-between;gap:10px;
+  font-size:13px;font-weight:800;align-items:center
+}
+.server-ip button{background:none;color:var(--cyan);border:0;font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.stat{padding:15px 8px;text-align:center;background:#ffffff08;border:1px solid var(--line);border-radius:14px}
+.stat strong{font-size:22px;display:block}
+.stat span{font-size:10px;color:var(--muted);font-weight:700}
+section{padding:85px 0}
+.section-head{text-align:center;margin-bottom:42px}
+.section-head .tag{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:900}
+.section-head h2{font-size:clamp(30px,4vw,46px);margin:12px 0}
+.section-head p{color:var(--muted);font-size:14px;line-height:1.8}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.feature{padding:25px;transition:.3s}
+.feature:hover{transform:translateY(-7px);border-color:#42d9ff66}
+.feature-icon{
+  width:48px;height:48px;border-radius:15px;display:grid;place-items:center;
+  font-size:22px;background:linear-gradient(135deg,#168cff30,#ff4db830);
+  border:1px solid var(--line);margin-bottom:19px
+}
+.feature h3{font-size:17px;margin-bottom:9px}
+.feature p{font-size:13px;line-height:1.8;color:var(--muted)}
+.world{
+  display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;
+  padding:30px
+}
+.world-art{
+  min-height:310px;border-radius:18px;overflow:hidden;position:relative;
+  background:linear-gradient(140deg,#102f58,#10152f 55%,#441b4b);
+  display:grid;place-items:center
+}
+.world-art:before,.world-art:after{
+  content:"";position:absolute;border-radius:50%;filter:blur(2px)
+}
+.world-art:before{width:220px;height:220px;background:#168cff55;top:20px;left:20px}
+.world-art:after{width:170px;height:170px;background:#ff4db855;bottom:10px;right:20px}
+.world-symbol{font-size:100px;z-index:1;filter:drop-shadow(0 0 30px #42d9ff88)}
+.world-copy h2{font-size:35px;margin:12px 0}
+.world-copy p{color:var(--muted);line-height:1.9;font-size:14px}
+.world-points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.world-points div{padding:13px;background:#ffffff08;border:1px solid var(--line);border-radius:12px;font-size:12px;font-weight:700}
+.market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rank{padding:27px;position:relative;overflow:hidden;transition:.3s}
+.rank:hover{transform:translateY(-7px)}
+.rank.featured{border-color:#ff4db866;box-shadow:0 0 45px #ff4db814}
+.rank-top{font-size:11px;letter-spacing:2px;font-weight:900;color:var(--cyan)}
+.rank h3{font-size:28px;margin:13px 0}
+.rank .price{font-size:25px;font-weight:900;margin:17px 0}
+.rank ul{list-style:none;margin:20px 0;display:grid;gap:13px;color:#b5c3dd;font-size:13px}
+.rank li:before{content:"✦";color:var(--cyan);margin-right:9px}
+.rank .btn{width:100%}
+.notice-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.notice{padding:21px;display:flex;gap:15px}
+.notice-icon{font-size:23px}
+.notice h3{font-size:14px;margin-bottom:7px}
+.notice p{font-size:12px;color:var(--muted);line-height:1.7}
+.players-panel{padding:25px}
+.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
+.player-list{display:grid;gap:10px}
+.player{
+  display:flex;align-items:center;gap:13px;padding:13px;
+  border-radius:13px;background:#ffffff07;border:1px solid var(--line)
+}
+.avatar{
+  width:42px;height:42px;border-radius:13px;object-fit:cover;
+  background:linear-gradient(135deg,var(--blue),var(--pink));
+  display:grid;place-items:center;font-weight:900
+}
+.player-info{flex:1;min-width:0}
+.player-info strong{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.player-info span{font-size:11px;color:var(--muted)}
+.player-badge{font-size:10px;color:var(--cyan);font-weight:900}
+.discord-connect-panel{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:0 0 18px;padding:24px 26px;border:1px solid rgba(255,77,184,.42);border-radius:20px;background:linear-gradient(110deg,rgba(255,77,184,.14),rgba(22,140,255,.12));box-shadow:0 14px 42px rgba(0,0,0,.18)}
+.discord-connect-copy{min-width:0}
+.discord-connect-kicker{display:block;margin-bottom:8px;color:#ff8fce;font-size:10px;font-weight:900;letter-spacing:2px}
+.discord-connect-copy h3{font-size:clamp(17px,2vw,23px);margin-bottom:7px}
+.discord-connect-copy p{max-width:720px;color:var(--muted);font-size:12px;line-height:1.7}
+.discord-connect-copy .discord-main-status{margin-top:8px;color:#9cecff;font-weight:700}
+.discord-connect-button{flex-shrink:0;min-height:48px;box-shadow:0 0 26px rgba(255,77,184,.22)}
+.rank-discord-note{margin-top:13px;color:#9aa8c5;font-size:10px;line-height:1.6}
+.sponsor-discord-note{margin-top:14px;padding:12px 14px;border:1px solid rgba(255,77,184,.25);border-radius:12px;background:rgba(255,77,184,.07);color:#d8c4d2;font-size:11px;line-height:1.6}
+.profile-box{padding:30px;display:grid;grid-template-columns:auto 1fr;gap:23px;align-items:center}
+.profile-avatar{width:85px;height:85px;border-radius:25px;object-fit:cover;background:linear-gradient(135deg,var(--blue),var(--pink))}
+.profile-box h3{font-size:23px;margin-bottom:6px}
+.profile-box p{font-size:13px;color:var(--muted)}
+footer{padding:35px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.modal{
+  display:none;position:fixed;inset:0;z-index:50;background:#020510cc;
+  backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:18px
+}
+.modal.show{display:flex}
+.modal-card{
+  width:min(440px,100%);padding:28px;position:relative;
+  background:#0d1630;border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 20px 80px #0009
+}
+.modal-card h2{font-size:25px;margin-bottom:8px}
+.modal-card>p{font-size:13px;color:var(--muted);margin-bottom:22px;line-height:1.6}
+.close{
+  position:absolute;right:18px;top:15px;border:0;background:none;
+  color:#aab8d2;font-size:25px
+}
+.field{display:grid;gap:7px;margin:13px 0}
+.field label{font-size:11px;color:#b7c5df;font-weight:800}
+.field input{
+  width:100%;padding:13px 14px;border-radius:11px;
+  background:#070d20;border:1px solid var(--line);color:white;outline:none
+}
+.field input:focus{border-color:var(--cyan)}
+.modal-card .btn{width:100%;margin-top:10px}
+.switch-auth{text-align:center;font-size:12px;color:var(--muted);margin-top:17px}
+.switch-auth a{color:var(--cyan);font-weight:800}
+#toast{
+  position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);
+  padding:13px 19px;border-radius:12px;background:#12213e;
+  border:1px solid #42d9ff66;color:white;font-size:13px;
+  opacity:0;pointer-events:none;transition:.3s;z-index:100
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#intro{
+  position:fixed;inset:0;z-index:200;background:#060a18;
+  display:grid;place-items:center;transition:opacity .8s,visibility .8s
+}
+#intro.hide{opacity:0;visibility:hidden}
+.intro-logo{font-size:clamp(65px,13vw,125px);font-weight:900;letter-spacing:-8px;
+  background:linear-gradient(100deg,var(--cyan),var(--blue),var(--pink));
+  -webkit-background-clip:text;color:transparent;animation:introPulse 1.3s ease-in-out infinite alternate}
+.intro-sub{font-size:10px;letter-spacing:8px;text-align:center;color:#a9bad8;margin-top:8px}
+@keyframes introPulse{to{filter:drop-shadow(0 0 35px #168cff99);transform:scale(1.04)}}
+@media(max-width:850px){
+  .navlinks{display:none;position:absolute;top:76px;left:0;width:100%;padding:22px;background:#080e20;flex-direction:column;border-bottom:1px solid var(--line)}
+  .navlinks.open{display:flex}
+  .menu-btn{display:block}
+  .hero-grid,.world{grid-template-columns:1fr}
+  .hero{padding-top:130px}
+}
+@media(max-width:650px){
+  .features,.market-grid{grid-template-columns:1fr}
+  .notice-grid{grid-template-columns:1fr}
+  .hero h1{letter-spacing:-3px}
+  .hero-card{padding:20px}
+  .world{padding:16px}
+  .profile-box{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .nav-actions .btn{padding:10px 12px;font-size:11px}
+  section{padding:65px 0}
+}
+
+/* SMX LAUNCH TICKER + PREMIUM NAV REFRESH */
+.launch-ticker{
+  position:fixed;top:0;left:0;width:100%;height:38px;z-index:31;
+  overflow:hidden;display:flex;align-items:center;
+  background:linear-gradient(90deg,rgba(8,24,52,.98),rgba(39,16,53,.98),rgba(8,24,52,.98));
+  border-bottom:1px solid rgba(66,217,255,.35);
+  box-shadow:0 5px 24px rgba(22,140,255,.16);
+}
+.ticker-track{
+  display:flex;align-items:center;gap:34px;width:max-content;white-space:nowrap;
+  animation:smxTicker 27s linear infinite;
+  color:#eaf8ff;font-size:11px;font-weight:900;letter-spacing:2px;
+}
+.ticker-track b{
+  color:var(--cyan);text-shadow:0 0 14px rgba(66,217,255,.65);
+}
+.launch-ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes smxTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+header{
+  top:38px;
+  background:rgba(5,10,25,.84);
+  border-bottom:1px solid rgba(66,217,255,.2);
+  box-shadow:0 12px 35px rgba(0,0,0,.22);
+}
+.nav{height:78px}
+.brand{font-size:22px;text-shadow:0 0 22px rgba(22,140,255,.18)}
+.brand-icon{
+  border:1px solid rgba(255,255,255,.24);
+  box-shadow:0 0 0 5px rgba(22,140,255,.07),0 0 30px rgba(255,77,184,.28);
+}
+.navlinks{gap:8px}
+.navlinks a{
+  padding:11px 12px;border-radius:10px;color:#c4d2ed;
+  transition:background .22s,color .22s,transform .22s;
+}
+.navlinks a:hover{
+  color:#fff;background:linear-gradient(110deg,rgba(22,140,255,.18),rgba(255,77,184,.15));
+  transform:translateY(-2px);
+}
+.nav-actions .btn{box-shadow:0 6px 22px rgba(22,140,255,.14)}
+.hero{padding-top:190px}
+.eyebrow{
+  box-shadow:0 0 28px rgba(66,217,255,.08);
+  background:linear-gradient(100deg,rgba(66,217,255,.10),rgba(255,77,184,.08));
+}
+.hero h1{text-shadow:0 12px 45px rgba(0,0,0,.25)}
+.hero-card{
+  border-color:rgba(66,217,255,.26);
+  box-shadow:0 22px 80px rgba(0,0,0,.32),0 0 55px rgba(22,140,255,.10);
+}
+.feature,.rank,.notice,.players-panel,.profile-box,.world{
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;
+}
+.feature:hover,.rank:hover,.notice:hover{
+  box-shadow:0 18px 50px rgba(22,140,255,.12),0 0 30px rgba(255,77,184,.07);
+}
+.section-head h2{letter-spacing:-1.3px}
+.feature-icon{box-shadow:inset 0 0 22px rgba(22,140,255,.08),0 8px 24px rgba(0,0,0,.12)}
+.world-art{
+  background:radial-gradient(circle at 25% 25%,rgba(22,140,255,.42),transparent 35%),
+    radial-gradient(circle at 78% 78%,rgba(255,77,184,.38),transparent 34%),
+    linear-gradient(140deg,#0a2346,#10152f 58%,#351b43);
+  border:1px solid rgba(66,217,255,.18);
+}
+.rank.featured{
+  transform:translateY(-7px);
+  background:linear-gradient(155deg,rgba(44,30,70,.88),rgba(15,23,46,.86));
+}
+.modal-card{
+  border-color:rgba(66,217,255,.28);
+  box-shadow:0 25px 100px rgba(0,0,0,.65),0 0 45px rgba(22,140,255,.12);
+}
+#intro{background:radial-gradient(circle at 50% 45%,#10254a 0,#060a18 55%)}
+@media(max-width:850px){
+  header{top:38px}
+  .navlinks{top:78px}
+  .hero{padding-top:150px}
+}
+@media(max-width:650px){
+  .ticker-track{font-size:10px;gap:22px}
+  .nav{height:70px}
+  .navlinks{top:70px}
+  .hero{padding-top:135px}
+  .rank.featured{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .ticker-track{animation:none}
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+
+
+/* ===== SYRANO SMP / COMPLETE INTERFACE REDESIGN ===== */
+:root{--bg:#050814;--panel:rgba(10,18,38,.78);--panel2:#0c1530;--blue:#168cff;--pink:#ff3ea5;--cyan:#49e5ff;--electric:#a2f3ff;--text:#f7f9ff;--muted:#9aa9c7;--line:rgba(111,166,255,.17);--radius:23px}
+body{background:#050814;letter-spacing:.05px}
+body:before{inset:-25%;filter:blur(115px);opacity:.8;background:conic-gradient(from 40deg,rgba(22,140,255,.24),rgba(73,229,255,.15),rgba(255,62,165,.20),rgba(22,140,255,.24));animation:smxAura 28s linear infinite}
+body:after{background-image:linear-gradient(rgba(90,150,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(90,150,255,.035) 1px,transparent 1px),radial-gradient(ellipse at 12% 15%,rgba(22,140,255,.15),transparent 34%),radial-gradient(ellipse at 88% 35%,rgba(255,62,165,.11),transparent 33%),linear-gradient(180deg,rgba(5,8,20,.68),#050814 85%);background-size:54px 54px,54px 54px,auto,auto,auto;mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 100%)}
+@keyframes smxAura{to{transform:rotate(360deg)}}
+.container{width:min(1240px,91%)}
+.launch-ticker{height:36px;background:linear-gradient(90deg,#071a37,#15102e,#071a37);border-bottom:1px solid rgba(73,229,255,.42);box-shadow:0 4px 25px rgba(22,140,255,.14)}
+.ticker-track{font-size:10px;letter-spacing:2.3px;gap:38px}.ticker-track b{color:#70edff;text-shadow:0 0 15px #49e5ff}
+header{top:36px;background:rgba(5,8,20,.78);border-bottom:1px solid rgba(111,166,255,.13);backdrop-filter:blur(24px)}
+.nav{height:82px}.brand{font-size:23px;letter-spacing:1.4px}.brand-icon{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#168cff,#ff3ea5);font-size:19px}
+.navlinks{gap:3px}.navlinks a{font-size:11px;letter-spacing:1px;padding:12px 11px;color:#aebbd7}.navlinks a:hover{background:rgba(73,229,255,.08);color:#fff}
+.btn{border-radius:11px;padding:14px 19px;font-size:11px;letter-spacing:1.2px;background:linear-gradient(105deg,#087ef2,#ff3ea5);box-shadow:0 8px 26px rgba(22,140,255,.18)}
+.btn.secondary{background:rgba(255,255,255,.035);border:1px solid rgba(143,179,255,.22);box-shadow:none}.btn:hover{box-shadow:0 12px 32px rgba(22,140,255,.25),0 0 25px rgba(255,62,165,.12)}
+.hero{min-height:760px;padding:174px 0 90px;position:relative;isolation:isolate;overflow:hidden}
+.hero:before{content:"";position:absolute;width:650px;height:650px;left:-330px;top:100px;border:1px solid rgba(73,229,255,.09);border-radius:50%;box-shadow:0 0 0 55px rgba(73,229,255,.018),0 0 0 110px rgba(73,229,255,.012);z-index:-1}
+.hero-grid{grid-template-columns:1.02fr .98fr;gap:38px;align-items:center}
+.hero-copy{position:relative;z-index:2;padding:20px 0}.eyebrow{border-radius:7px;padding:10px 13px;font-size:9px;letter-spacing:2.1px;background:rgba(73,229,255,.055);border-color:rgba(73,229,255,.25)}
+.dot{width:6px;height:6px;box-shadow:0 0 15px #49e5ff;animation:dotBlink 1.6s ease-in-out infinite alternate}@keyframes dotBlink{to{opacity:.35;box-shadow:0 0 3px #49e5ff}}
+.hero-kicker{font-size:10px;font-weight:900;letter-spacing:5px;color:#ff74bf;margin-top:30px}
+.hero h1{font-size:clamp(56px,7.4vw,96px);line-height:.91;letter-spacing:-6px;margin:17px 0 22px;font-weight:900;text-shadow:0 15px 60px rgba(0,0,0,.4)}
+.hero h1 .gradient-text{background:linear-gradient(100deg,#51e9ff 0%,#278dff 45%,#ff4cae 100%);-webkit-background-clip:text;background-clip:text}
+.hero-copy>p{max-width:520px;font-size:14px;line-height:1.95;color:#aab8d3}
+.hero-buttons{margin-top:28px;gap:12px}.hero-primary{min-width:190px}.hero-primary span{font-size:16px}.hero-discord{min-width:190px}.discord-mark{font-size:17px;color:#7eeaff}
+.hero-proof{display:flex;align-items:center;gap:12px;margin-top:36px;color:#a8b6d0}.proof-avatars{display:flex;padding-left:5px}.proof-avatars i{width:29px;height:29px;margin-left:-5px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:900;color:white;border:2px solid #080e20;background:linear-gradient(135deg,#168cff,#ff3ea5)}.proof-avatars i:nth-child(2){background:linear-gradient(135deg,#ff3ea5,#7a68ff)}.proof-avatars i:nth-child(3){background:linear-gradient(135deg,#49e5ff,#168cff)}.hero-proof b,.hero-proof small{display:block}.hero-proof b{font-size:9px;letter-spacing:1.4px;color:#e8f5ff}.hero-proof small{font-size:10px;margin-top:3px;color:#8292b3}.proof-line{height:28px;width:1px;background:rgba(143,179,255,.25);margin:0 6px}.proof-date{font-size:10px;letter-spacing:1.2px;color:#6feaff;font-weight:900}
+.hero-visual{min-height:500px;position:relative;display:grid;place-items:center;isolation:isolate}.visual-glow{position:absolute;width:390px;height:390px;border-radius:50%;background:linear-gradient(135deg,rgba(22,140,255,.26),rgba(255,62,165,.2));filter:blur(75px);z-index:-2}.world-window{width:min(100%,485px);border:1px solid rgba(116,195,255,.3);border-radius:20px;overflow:hidden;background:rgba(8,15,34,.88);box-shadow:0 35px 100px rgba(0,0,0,.5),0 0 60px rgba(22,140,255,.13);transform:perspective(1200px) rotateY(-7deg) rotateX(2deg);position:relative;z-index:2}.window-top{height:48px;display:flex;align-items:center;gap:14px;padding:0 17px;background:rgba(255,255,255,.035);border-bottom:1px solid rgba(143,179,255,.13);font-size:8px;letter-spacing:1.5px;color:#8396b9}.window-dots{display:flex;gap:5px}.window-dots i{width:6px;height:6px;border-radius:50%;background:#ff5d9f}.window-dots i:nth-child(2){background:#4be4ff}.window-dots i:nth-child(3){background:#7e8dff}.window-top b{margin-left:auto;color:#ff80c3;font-size:8px}.voxel-scene{height:330px;position:relative;overflow:hidden;background:linear-gradient(180deg,#07152e 0%,#123d68 47%,#152a50 68%,#10172e 100%)}.voxel-scene:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(73,229,255,.08) 50%,transparent 65%),radial-gradient(ellipse at 50% 100%,rgba(22,140,255,.25),transparent 55%)}.scene-sun{position:absolute;top:42px;right:75px;width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,#ff8bc8,#ff4b9e);box-shadow:0 0 60px rgba(255,62,165,.55)}.scene-moon{position:absolute;top:24px;left:55px;width:4px;height:4px;background:#d7faff;box-shadow:50px 28px #d7faff,110px 3px #d7faff,180px 50px #d7faff,250px 8px #d7faff,310px 55px #d7faff,360px 12px #d7faff}
+.mountain{position:absolute;bottom:74px;width:0;height:0;border-left:180px solid transparent;border-right:180px solid transparent;border-bottom:205px solid #102b53;filter:drop-shadow(0 0 18px rgba(22,140,255,.12))}.mountain-back{left:-60px;transform:scale(.9);border-bottom-color:#12335d}.mountain-front{right:-72px;bottom:60px;transform:scale(1.15);border-bottom-color:#0b2145}.scene-ground{position:absolute;bottom:0;left:0;right:0;height:92px;background:linear-gradient(180deg,#123e53,#0b263b 55%,#091a2d);border-top:3px solid rgba(73,229,255,.18)}.scene-water{position:absolute;bottom:0;left:43%;width:35%;height:50px;background:linear-gradient(180deg,rgba(73,229,255,.28),rgba(22,140,255,.06));transform:skewX(-28deg);border-top:1px solid rgba(73,229,255,.4)}.voxel-tower{position:absolute;z-index:2;bottom:87px;left:46%;width:52px;height:118px;background:repeating-linear-gradient(0deg,#1c4770 0 27px,#28618a 27px 30px);border:3px solid #0a1c35;box-shadow:10px 0 0 rgba(0,0,0,.14)}.voxel-tower:before{content:"";position:absolute;top:-25px;left:-8px;width:62px;height:25px;background:#ff4cae;clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);box-shadow:0 0 20px #ff4cae}.voxel-tower i{position:absolute;width:10px;height:15px;background:#73eaff;top:20px;left:8px;box-shadow:24px 0 #73eaff,0 39px #73eaff,24px 39px #73eaff}.voxel-tree{position:absolute;bottom:83px;z-index:3;width:12px;height:43px;background:#553c4c}.voxel-tree i{position:absolute;left:-17px;top:-34px;width:46px;height:43px;background:#147e79;clip-path:polygon(50% 0,100% 70%,76% 70%,100% 100%,0 100%,24% 70%,0 70%)}.voxel-tree b{position:absolute;left:-9px;top:-20px;width:30px;height:24px;background:#20a99b;clip-path:polygon(50% 0,100% 100%,0 100%)}.tree-a{left:20%}.tree-b{right:15%;transform:scale(.75)}.scene-caption{position:absolute;z-index:4;left:25px;top:105px;text-shadow:0 3px 20px #06152b}.scene-caption small{display:block;font-size:8px;letter-spacing:3px;color:#82efff;font-weight:900;margin-bottom:12px}.scene-caption strong{font-size:28px;line-height:.98;letter-spacing:-1px}.window-bottom{display:flex;align-items:center;justify-content:space-between;padding:18px 21px}.tiny-label{display:block;font-size:8px;letter-spacing:2px;color:#8296b7;margin-bottom:6px}.window-bottom strong{font-size:13px;letter-spacing:1.5px;color:#e9f8ff}.window-icon{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#80edff;background:rgba(73,229,255,.09);border:1px solid rgba(73,229,255,.22)}
+.floating-chip{position:absolute;z-index:5;padding:11px 14px;border-radius:10px;background:rgba(8,17,38,.92);border:1px solid rgba(105,186,255,.28);box-shadow:0 15px 40px rgba(0,0,0,.3);font-size:8px;letter-spacing:1.3px;font-weight:900;color:#dff8ff;backdrop-filter:blur(12px)}.chip-top{top:36px;right:-3px}.chip-bottom{bottom:42px;left:-2px}.chip-bottom span{color:#ff69b6;margin-right:6px}.chip-pulse{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff4cae;margin-right:7px;box-shadow:0 0 10px #ff4cae}.visual-ring{position:absolute;border:1px solid rgba(73,229,255,.13);border-radius:50%;z-index:-1}.ring-a{width:540px;height:540px;animation:orbit 30s linear infinite}.ring-b{width:610px;height:610px;border-color:rgba(255,62,165,.10);animation:orbit 38s linear infinite reverse}@keyframes orbit{to{transform:rotate(360deg)}}
+.quick-stats{padding:0 0 65px;position:relative}.quick-stats-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(111,166,255,.16);border-radius:17px;background:linear-gradient(110deg,rgba(13,28,57,.8),rgba(13,15,39,.78));overflow:hidden;box-shadow:0 20px 55px rgba(0,0,0,.22)}.quick-stats-grid>div{display:flex;align-items:center;gap:13px;padding:22px 20px;border-right:1px solid rgba(111,166,255,.13)}.quick-stats-grid>div:last-child{border:0}.quick-icon{width:39px;height:39px;flex:none;border-radius:12px;display:grid;place-items:center;color:#74eaff;font-size:19px;background:linear-gradient(135deg,rgba(22,140,255,.17),rgba(255,62,165,.12));border:1px solid rgba(73,229,255,.16)}.quick-stats-grid b,.quick-stats-grid small{display:block}.quick-stats-grid b{font-size:9px;letter-spacing:1.3px}.quick-stats-grid small{font-size:10px;color:#8494b5;margin-top:5px}
+section{padding:94px 0}.section-head{margin-bottom:44px}.section-head .tag,.tag{font-size:9px;letter-spacing:3px;color:#65e9ff;font-weight:900}.section-head h2{font-size:clamp(31px,4.2vw,49px);letter-spacing:-2px;margin:14px 0}.section-head p{font-size:13px;color:#8798b9}.features{gap:15px}.feature{padding:28px 25px;min-height:200px;background:linear-gradient(145deg,rgba(13,25,52,.88),rgba(8,14,31,.82));border:1px solid rgba(111,166,255,.14);position:relative;overflow:hidden}.feature:after{content:"";position:absolute;right:-40px;bottom:-60px;width:130px;height:130px;border-radius:50%;background:rgba(22,140,255,.08);filter:blur(25px)}.feature:hover{transform:translateY(-6px);border-color:rgba(73,229,255,.4)}.feature-icon{width:43px;height:43px;border-radius:12px;font-size:19px;margin-bottom:22px;background:linear-gradient(135deg,rgba(22,140,255,.2),rgba(255,62,165,.16));border:1px solid rgba(73,229,255,.16)}.feature h3{font-size:15px;letter-spacing:.2px}.feature p{font-size:11px;line-height:1.85;color:#8d9dbd}
+#world{padding-top:35px}.world{padding:20px;gap:42px;background:linear-gradient(120deg,rgba(10,22,48,.93),rgba(12,13,33,.9));border-color:rgba(111,166,255,.18)}.world-art{min-height:390px;background:radial-gradient(circle at 50% 35%,rgba(73,229,255,.18),transparent 35%),linear-gradient(145deg,#0c2344,#11132e 70%);border:1px solid rgba(73,229,255,.18)}.world-art:before{width:250px;height:250px;background:rgba(22,140,255,.22);filter:blur(50px)}.world-art:after{width:200px;height:200px;background:rgba(255,62,165,.19);filter:blur(55px)}.world-symbol{font-size:120px;color:#a4f4ff;text-shadow:0 0 35px #168cff,0 0 75px #ff3ea5}.world-copy{padding:24px 24px 24px 0}.world-copy h2{font-size:clamp(30px,4vw,43px);letter-spacing:-2px}.world-copy p{font-size:12px;color:#9aa9c7}.world-points div{padding:14px;background:rgba(255,255,255,.025);border:1px solid rgba(111,166,255,.13);font-size:10px;color:#d3e5ff}
+.players-panel,.profile-box{background:linear-gradient(145deg,rgba(12,24,50,.88),rgba(8,14,31,.86));border:1px solid rgba(111,166,255,.17);box-shadow:0 20px 60px rgba(0,0,0,.18)}.player{background:rgba(255,255,255,.025);border-color:rgba(111,166,255,.12)}.player:hover{border-color:rgba(73,229,255,.35)}.player-badge{color:#76eaff}.profile-box{padding:35px}.profile-avatar{border:2px solid rgba(73,229,255,.45);box-shadow:0 0 30px rgba(22,140,255,.2)}
+#market{position:relative}#market:before{content:"";position:absolute;inset:10% 0;background:radial-gradient(ellipse at 50% 50%,rgba(255,62,165,.06),transparent 60%);pointer-events:none}.market-grid{gap:17px}.rank{background:linear-gradient(150deg,rgba(14,26,54,.94),rgba(8,14,31,.92));border:1px solid rgba(111,166,255,.17);padding:30px}.rank.featured{background:linear-gradient(155deg,rgba(48,20,57,.85),rgba(12,21,45,.95));border-color:rgba(255,62,165,.5);box-shadow:0 20px 60px rgba(255,62,165,.08)}.rank-top{font-size:9px;color:#76eaff;letter-spacing:2.5px}.rank h3{font-size:31px;letter-spacing:-1px}.rank .price{font-size:17px;letter-spacing:2px;color:#70eaff}.rank ul{font-size:11px;color:#a8b7d2}.rank li:before{color:#ff67b6}.rank .btn{font-size:10px}
+.notice-grid{gap:13px}.notice{padding:23px;background:linear-gradient(130deg,rgba(12,24,49,.88),rgba(8,14,31,.88));border:1px solid rgba(111,166,255,.14)}.notice-icon{width:39px;height:39px;flex:none;border-radius:12px;display:grid;place-items:center;background:rgba(22,140,255,.1)}.notice h3{font-size:12px}.notice p{font-size:11px}.notice:hover{transform:translateY(-3px)}
+#control .players-panel{padding:32px}footer{background:rgba(4,7,17,.6);border-top:1px solid rgba(111,166,255,.14);padding:28px 0}.footer-inner{font-size:10px;letter-spacing:.6px}.footer-inner a:hover{color:#70eaff}
+.modal{background:rgba(1,4,14,.82)}.modal-card{background:linear-gradient(145deg,#101d3b,#090f22);border:1px solid rgba(73,229,255,.28);border-radius:20px}.field input{background:#070d1d;border-color:rgba(111,166,255,.2)}.field input:focus{border-color:#49e5ff;box-shadow:0 0 0 3px rgba(73,229,255,.08)}
+#intro{background:radial-gradient(ellipse at 50% 48%,#102c55 0,#070b1b 45%,#03050d 100%)}.intro-logo{letter-spacing:-10px;text-shadow:0 0 50px rgba(22,140,255,.2)}.intro-sub{letter-spacing:5px;font-size:9px}
+/* JS veya harici kaynak takilsa bile acilis ekrani sonsuza kadar kalmasin. */
+@keyframes introFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#intro{animation:introFailsafe .65s ease 3s forwards}
+@media(max-width:1000px){.navlinks{gap:0}.navlinks a{padding:10px 7px;font-size:9px}.hero-grid{gap:15px}.hero h1{font-size:clamp(54px,7vw,78px)}.quick-stats-grid>div{padding:17px 12px}}
+@media(max-width:850px){header{top:36px}.nav{height:72px}.navlinks{top:72px;background:rgba(5,10,25,.97);backdrop-filter:blur(20px);gap:8px}.navlinks a{font-size:11px;width:100%;text-align:center}.hero{padding:145px 0 65px;min-height:auto}.hero-grid{grid-template-columns:1fr;gap:15px}.hero-copy{text-align:center}.hero-copy>p{margin:auto}.hero-buttons,.hero-proof{justify-content:center}.hero-visual{min-height:470px}.world-window{transform:none}.chip-top{right:5%}.chip-bottom{left:5%}.quick-stats-grid{grid-template-columns:repeat(2,1fr)}.quick-stats-grid>div:nth-child(2){border-right:0}.quick-stats-grid>div:nth-child(-n+2){border-bottom:1px solid rgba(111,166,255,.13)}.world-copy{padding:15px}.world{gap:18px}}
+@media(max-width:650px){.container{width:min(100% - 30px,540px)}.nav{height:66px}.brand{font-size:19px}.brand-icon{width:37px;height:37px}.nav-actions{gap:6px}.nav-actions .btn{padding:10px 11px;font-size:9px}.navlinks{top:66px}.hero{padding-top:125px}.hero-kicker{font-size:8px;letter-spacing:3px;margin-top:23px}.hero h1{font-size:clamp(51px,15vw,72px);letter-spacing:-4px}.hero-copy>p{font-size:12px}.hero-buttons{gap:8px}.hero-buttons .btn{min-width:0;padding:13px 12px;font-size:9px}.hero-proof{gap:8px;flex-wrap:wrap}.proof-date{font-size:8px}.hero-visual{min-height:390px;margin:0 -5px}.world-window{width:100%;border-radius:15px}.window-top{height:40px}.voxel-scene{height:270px}.scene-caption{top:90px;left:18px}.scene-caption strong{font-size:23px}.scene-sun{width:49px;height:49px;right:50px}.voxel-tower{transform:scale(.8);transform-origin:bottom center}.chip-top{top:4px;right:0}.chip-bottom{bottom:5px;left:0}.floating-chip{font-size:7px;padding:9px}.window-bottom{padding:14px}.window-bottom strong{font-size:10px}.visual-ring{display:none}.quick-stats{padding-bottom:35px}.quick-stats-grid>div{padding:14px 10px;gap:9px}.quick-icon{width:33px;height:33px;font-size:15px}.quick-stats-grid b{font-size:8px}.quick-stats-grid small{font-size:9px}section{padding:68px 0}.section-head{margin-bottom:30px}.section-head h2{font-size:32px}.features,.market-grid,.notice-grid{grid-template-columns:1fr}.feature{min-height:0;padding:23px}.world{padding:12px}.world-art{min-height:260px}.world-points{gap:8px}.world-points div{padding:11px;font-size:9px}.rank{padding:24px}.rank.featured{transform:none}.profile-box{padding:25px}.panel-title{align-items:flex-start}.footer-inner{justify-content:center;text-align:center}.ticker-track{font-size:9px;gap:22px}}
+@media(prefers-reduced-motion:reduce){body:before,.dot,.ring-a,.ring-b{animation:none!important}.world-window{transform:none}}
+
+
+/* ===== SMX ICE / OBSIDIAN VISUAL UPDATE ===== */
+:root{
+  --bg:#050911;
+  --panel:rgba(12,20,35,.84);
+  --panel2:#101c30;
+  --blue:#2878ff;
+  --pink:#9fb8d4;
+  --cyan:#79e7ff;
+  --electric:#c7f5ff;
+  --text:#f4f8ff;
+  --muted:#9aabc1;
+  --line:rgba(132,190,235,.17);
+  --radius:20px;
+}
+body{
+  background:#050911;
+  background-image:
+    radial-gradient(ellipse at 12% 10%,rgba(31,105,210,.18),transparent 32%),
+    radial-gradient(ellipse at 88% 32%,rgba(70,190,235,.10),transparent 34%),
+    linear-gradient(180deg,#050911 0%,#080f1d 52%,#050911 100%);
+}
+body:before{
+  inset:-30%;
+  opacity:.55;
+  filter:blur(125px);
+  background:conic-gradient(from 30deg,rgba(31,105,210,.22),rgba(121,231,255,.13),rgba(180,205,230,.12),rgba(31,105,210,.22));
+  animation:smxAura 34s linear infinite;
+}
+body:after{
+  background-image:
+    linear-gradient(rgba(135,190,230,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(135,190,230,.025) 1px,transparent 1px),
+    radial-gradient(ellipse at 50% 0%,rgba(35,110,210,.10),transparent 45%),
+    linear-gradient(180deg,rgba(5,9,17,.35),#050911 88%);
+  background-size:52px 52px,52px 52px,auto,auto;
+}
+.gradient-text{
+  background:linear-gradient(105deg,#f5fbff 0%,#8beaff 42%,#438dff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+header{
+  top:0!important;
+  background:rgba(5,9,17,.88);
+  border-bottom:1px solid rgba(121,210,255,.16);
+  box-shadow:0 12px 38px rgba(0,0,0,.32);
+}
+.nav{
+  min-height:94px;
+  height:auto;
+  padding-top:12px;
+  padding-bottom:12px;
+}
+.brand{font-size:23px;letter-spacing:1.7px}
+.brand-icon{
+  background:linear-gradient(145deg,#2878ff,#75e7ff);
+  color:#06101c;
+  box-shadow:0 0 0 5px rgba(80,175,255,.07),0 0 32px rgba(63,158,255,.25);
+  border:1px solid rgba(220,248,255,.38);
+}
+.navlinks{gap:3px}
+.navlinks a{
+  color:#b7c8dd;
+  border-radius:9px;
+  padding:11px 10px;
+  font-size:10px;
+  letter-spacing:.8px;
+}
+.navlinks a:hover{
+  color:#f4fbff;
+  background:rgba(91,192,255,.09);
+}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.nav-auth-area{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.nav-auth-buttons{display:flex;align-items:center;gap:8px}
+.nav-auth-buttons .btn{
+  min-height:36px;
+  padding:10px 14px;
+  font-size:9px;
+  letter-spacing:1px;
+}
+.nav-launch-date{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:#9fb2c9;
+  font-size:8px;
+  font-weight:800;
+  letter-spacing:1.4px;
+  white-space:nowrap;
+}
+.nav-launch-date strong{
+  color:#91edff;
+  font-size:9px;
+  letter-spacing:1.15px;
+  text-shadow:0 0 16px rgba(93,218,255,.25);
+}
+.date-live-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:#70e4ff;
+  box-shadow:0 0 11px #70e4ff;
+}
+.btn{
+  color:#f8fcff;
+  background:linear-gradient(110deg,#1768df,#39bce9);
+  border:1px solid rgba(160,225,255,.22);
+  box-shadow:0 8px 25px rgba(24,115,220,.18);
+}
+.btn.secondary{
+  background:rgba(180,210,240,.055);
+  border:1px solid rgba(150,195,230,.25);
+  color:#dceeff;
+}
+.btn:hover{
+  box-shadow:0 12px 34px rgba(40,145,235,.24),0 0 22px rgba(95,218,255,.12);
+}
+.hero{
+  padding-top:165px;
+  min-height:730px;
+}
+.hero:before{
+  border-color:rgba(121,231,255,.10);
+  box-shadow:0 0 0 55px rgba(121,231,255,.018),0 0 0 110px rgba(121,231,255,.012);
+}
+.eyebrow{
+  color:#8ceaff;
+  border-color:rgba(121,231,255,.26);
+  background:rgba(75,177,235,.07);
+}
+.dot{background:#7ce8ff;box-shadow:0 0 13px #7ce8ff}
+.hero-kicker{color:#a9c9e7}
+.hero h1{color:#f5f9ff}
+.hero h1 .gradient-text{
+  background:linear-gradient(100deg,#eafaff 0%,#7de7ff 48%,#4c91ff 100%);
+  -webkit-background-clip:text;background-clip:text;
+}
+.hero-copy>p{color:#a9b9ce}
+.world-window{
+  border-color:rgba(112,205,255,.28);
+  box-shadow:0 35px 100px rgba(0,0,0,.55),0 0 65px rgba(36,132,230,.12);
+}
+.voxel-scene{
+  background:linear-gradient(180deg,#071629 0%,#12385a 48%,#172b45 70%,#101a2b 100%);
+}
+.scene-sun{
+  background:linear-gradient(135deg,#e9faff,#79dfff);
+  box-shadow:0 0 60px rgba(90,205,255,.4);
+}
+.mountain-back{border-bottom-color:#153b60}
+.mountain-front{border-bottom-color:#0d2948}
+.scene-ground{background:linear-gradient(180deg,#1a4b62,#102e43 55%,#0a1d30);border-top-color:rgba(121,231,255,.24)}
+.scene-water{background:linear-gradient(180deg,rgba(121,231,255,.28),rgba(40,120,255,.07));border-top-color:rgba(121,231,255,.45)}
+.voxel-tower{background:repeating-linear-gradient(0deg,#204e75 0 27px,#34759a 27px 30px)}
+.voxel-tower:before{background:#73ddff;box-shadow:0 0 20px rgba(115,221,255,.6)}
+.voxel-tower i{background:#b3f2ff;box-shadow:24px 0 #b3f2ff,0 39px #b3f2ff,24px 39px #b3f2ff}
+.voxel-tree i{background:#236b78}
+.voxel-tree b{background:#31899a}
+.scene-caption small{color:#8ceaff}
+.window-bottom strong{color:#dff8ff}
+.window-icon{
+  color:#9aefff;background:rgba(95,210,255,.09);
+  border-color:rgba(95,210,255,.25);
+}
+.floating-chip{
+  border-color:rgba(121,210,255,.25);
+  color:#e7f8ff;
+}
+.chip-pulse{background:#79e7ff;box-shadow:0 0 10px #79e7ff}
+.chip-bottom span{color:#8ceaff}
+.visual-ring{border-color:rgba(121,210,255,.12)}
+.ring-b{border-color:rgba(180,205,230,.10)}
+.quick-stats-grid{
+  background:linear-gradient(110deg,rgba(12,28,50,.92),rgba(9,18,32,.88));
+  border-color:rgba(121,210,255,.17);
+}
+.quick-icon,.feature-icon{
+  color:#8ceaff;
+  background:linear-gradient(135deg,rgba(40,120,255,.17),rgba(121,231,255,.10));
+  border-color:rgba(121,210,255,.18);
+}
+.section-head .tag,.tag{color:#8ceaff}
+.feature,.rank,.notice,.players-panel,.profile-box,.world{
+  background:linear-gradient(145deg,rgba(13,26,45,.91),rgba(7,14,26,.92));
+  border-color:rgba(132,190,235,.15);
+}
+.feature:hover,.rank:hover,.notice:hover{
+  border-color:rgba(121,231,255,.35);
+  box-shadow:0 18px 50px rgba(25,110,200,.13);
+}
+.world-art{
+  background:radial-gradient(circle at 50% 35%,rgba(121,231,255,.16),transparent 35%),linear-gradient(145deg,#0c2947,#0b1528 70%);
+  border-color:rgba(121,210,255,.2);
+}
+.world-art:before{background:rgba(35,125,225,.22)}
+.world-art:after{background:rgba(121,210,255,.13)}
+.world-symbol{color:#a8f1ff;text-shadow:0 0 35px #168cff,0 0 75px rgba(121,231,255,.4)}
+.rank.featured{
+  background:linear-gradient(155deg,rgba(18,43,69,.95),rgba(8,17,32,.96));
+  border-color:rgba(121,231,255,.42);
+  box-shadow:0 20px 60px rgba(35,130,220,.10);
+}
+.rank-top,.rank .price{color:#8ceaff}
+.rank li:before{color:#8ceaff}
+.player-badge{color:#8ceaff}
+.profile-avatar{border-color:rgba(121,231,255,.42)}
+.notice-icon{background:rgba(40,120,255,.11)}
+.modal-card{
+  background:linear-gradient(145deg,#10213a,#080f1e);
+  border-color:rgba(121,210,255,.25);
+}
+.field input:focus{border-color:#79e7ff;box-shadow:0 0 0 3px rgba(121,231,255,.08)}
+#intro{
+  background:radial-gradient(ellipse at 50% 48%,#12345a 0,#070e1b 48%,#03060c 100%);
+}
+.intro-logo{
+  background:linear-gradient(100deg,#f3fbff,#80eaff 48%,#438cff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.intro-logo{filter:drop-shadow(0 0 25px rgba(70,170,255,.22))}
+footer{background:rgba(3,7,14,.72);border-top-color:rgba(121,210,255,.14)}
+#toast{background:#10243a;border-color:rgba(121,231,255,.38)}
+@media(max-width:1000px){
+  .navlinks a{padding:9px 6px;font-size:9px}
+}
+@media(max-width:850px){
+  header{top:0!important}
+  .nav{min-height:82px;padding-top:9px;padding-bottom:9px}
+  .navlinks{top:82px;background:rgba(5,11,20,.98)}
+  .nav-actions{gap:8px}
+  .nav-launch-date{font-size:7px;gap:5px}
+  .nav-launch-date strong{font-size:8px}
+  .hero{padding-top:135px}
+}
+@media(max-width:650px){
+  .nav{min-height:78px;padding:8px 0}
+  .brand{font-size:18px}
+  .nav-auth-buttons{gap:5px}
+  .nav-auth-buttons .btn{padding:8px 9px;min-height:32px;font-size:8px}
+  .nav-launch-date{font-size:6px;letter-spacing:.8px;gap:4px}
+  .nav-launch-date strong{font-size:7px;letter-spacing:.5px}
+  .nav-actions{gap:6px}
+  .menu-btn{font-size:23px}
+  .navlinks{top:78px}
+  .hero{padding-top:120px}
+}
+@media(prefers-reduced-motion:reduce){
+  body:before,.dot,.ring-a,.ring-b{animation:none!important}
+}
+
+
+/* ===== SON DÜZENLEMELER: TICKER / RÜTBELER / SUNUCU BAĞLANTISI ===== */
+.nav-auth-area{align-items:stretch;min-width:220px;gap:6px}
+.nav-launch-date{
+  display:block;overflow:hidden;width:100%;height:24px;
+  border:1px solid rgba(100,220,255,.42);border-radius:7px;
+  background:linear-gradient(90deg,rgba(12,43,76,.96),rgba(13,75,111,.92),rgba(12,43,76,.96));
+  box-shadow:0 0 18px rgba(67,190,255,.16),inset 0 0 12px rgba(100,220,255,.08);
+}
+.nav-date-track{
+  display:flex;align-items:center;gap:22px;width:max-content;height:100%;
+  padding-left:100%;white-space:nowrap;
+  color:#e9faff;font-size:9px;font-weight:900;letter-spacing:1.35px;
+  animation:navDateScroll 17s linear infinite;
+}
+.nav-date-track strong{
+  color:#fff;font-size:10px;letter-spacing:1.5px;
+  text-shadow:0 0 12px rgba(120,230,255,.8);
+}
+.nav-date-track span{color:#8ceaff}
+@keyframes navDateScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.nav-launch-date:hover .nav-date-track{animation-play-state:paused}
+
+/* Java + Bedrock chip stays below the artwork instead of crossing the caption. */
+.hero-visual{padding-bottom:38px}
+.chip-bottom{
+  left:50%;bottom:0;transform:translateX(-50%);
+  white-space:nowrap;z-index:6;
+}
+.chip-bottom:hover{transform:translateX(-50%) translateY(-2px)}
+.world-window{margin-bottom:0}
+.scene-caption{max-width:48%}
+.scene-caption strong{display:block;overflow-wrap:normal}
+
+/* More room for the expanded rank perks; keep the featured card aligned. */
+#market{padding-top:68px}
+#market .section-head{margin-bottom:30px}
+#market .market-grid{align-items:stretch}
+#market .rank{
+  padding:25px 24px 24px;
+  display:flex;flex-direction:column;
+  background:linear-gradient(150deg,rgba(14,27,49,.97),rgba(7,14,27,.96));
+}
+#market .rank.featured{
+  transform:translateY(-13px);
+  border-color:rgba(103,218,255,.55);
+  box-shadow:0 22px 65px rgba(27,135,225,.16);
+  background:linear-gradient(155deg,rgba(17,49,75,.98),rgba(8,17,34,.97));
+}
+#market .rank h3{margin:9px 0;font-size:29px}
+#market .rank .price{margin:11px 0;font-size:13px}
+#market .rank ul{gap:10px;margin:15px 0 22px;font-size:10px;line-height:1.55;flex:1}
+#market .rank li:before{color:#75eaff}
+#market .rank .btn{margin-top:auto}
+.connect-section{padding:28px 0 70px}
+.connect-panel{
+  display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:center;
+  padding:30px;border-color:rgba(110,211,255,.24);
+  background:linear-gradient(115deg,rgba(12,31,54,.96),rgba(7,15,29,.97));
+  box-shadow:0 22px 70px rgba(0,0,0,.24),0 0 35px rgba(45,150,230,.08);
+}
+.connect-copy h2{font-size:clamp(24px,3vw,36px);letter-spacing:-1.5px;margin:12px 0}
+.connect-copy p{color:#9eb2ca;font-size:12px;line-height:1.8;max-width:390px}
+.connect-addresses{display:grid;gap:11px}
+.connect-address{
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+  padding:15px 16px;border-radius:13px;
+  background:rgba(2,9,19,.6);border:1px solid rgba(116,203,255,.2);
+}
+.connect-address strong,.connect-label,.connect-address small{display:block}
+.connect-label{font-size:8px;letter-spacing:1.5px;color:#8ceaff;font-weight:900;margin-bottom:7px}
+.connect-address strong{font-size:13px;letter-spacing:.4px;color:#f2faff;overflow-wrap:anywhere}
+.connect-address small{font-size:10px;color:#8fa7c2;margin-top:5px}
+.copy-ip-btn{
+  flex:none;width:39px;height:39px;border-radius:10px;
+  color:#9cecff;background:rgba(72,176,230,.1);
+  border:1px solid rgba(110,211,255,.28);font-size:21px;cursor:pointer;
+}
+.copy-ip-btn:hover{background:rgba(72,176,230,.2);box-shadow:0 0 20px rgba(72,176,230,.14)}
+@media(max-width:850px){
+  .nav-auth-area{min-width:180px}
+  .nav-launch-date{height:22px}
+  .nav-date-track{font-size:8px;gap:16px}
+  .nav-date-track strong{font-size:9px}
+  #market .rank.featured{transform:translateY(-6px)}
+  .connect-panel{grid-template-columns:1fr}
+  .chip-bottom{left:50%;bottom:0}
+}
+@media(max-width:650px){
+  .nav-auth-area{min-width:0;max-width:170px}
+  .nav-auth-buttons .btn{padding:8px 9px;font-size:8px}
+  .nav-launch-date{height:20px}
+  .nav-date-track{font-size:7px;gap:13px;letter-spacing:.8px}
+  .nav-date-track strong{font-size:8px;letter-spacing:.8px}
+  .hero-visual{padding-bottom:34px}
+  .chip-bottom{bottom:0;font-size:7px;padding:8px 10px}
+  #market{padding-top:48px}
+  #market .rank.featured{transform:none}
+  .connect-panel{padding:20px;gap:20px}
+  .connect-address{padding:12px}
+  .connect-address strong{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .nav-date-track{animation:none;padding-left:0;justify-content:center}
+}
+
+
+/* SYRANO MARKET RANK OWNERS + FOUNDER CONTROLS */
+.rank-owners{margin-top:34px;padding:26px;border:1px solid rgba(121,210,255,.22);background:linear-gradient(145deg,rgba(13,26,45,.94),rgba(7,14,26,.96))}
+.rank-owners-head{text-align:center;margin-bottom:20px}.rank-owners-head h3{font-size:22px;margin:8px 0}.rank-owners-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.rank-owner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:#ffffff08}
+.rank-owner strong{font-size:13px;overflow-wrap:anywhere}.rank-pill{font-size:10px;font-weight:900;letter-spacing:1px;color:#8ceaff;border:1px solid rgba(121,231,255,.3);background:rgba(73,180,230,.1);padding:7px 10px;border-radius:20px;white-space:nowrap}
+.founder-panel{display:none;margin-top:22px;padding:22px;border:1px solid rgba(255,77,184,.3);background:linear-gradient(145deg,rgba(35,22,52,.75),rgba(8,17,32,.95));border-radius:17px}
+.founder-panel h3{font-size:18px;margin-bottom:7px}.founder-panel>p{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:16px}
+.founder-form{display:grid;grid-template-columns:1.2fr 1fr auto;gap:10px;align-items:end}.founder-form label{display:block;font-size:10px;font-weight:800;color:#b7c5df;margin-bottom:7px}.founder-form input,.founder-form select{width:100%;padding:12px;border-radius:10px;background:#070d20;border:1px solid var(--line);color:white;outline:none}.founder-form button{min-height:42px}
+.founder-manage-list{display:grid;gap:8px;margin-top:15px}.founder-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;background:#ffffff08;border:1px solid var(--line);border-radius:10px;font-size:12px}.founder-row button{border:1px solid rgba(255,100,130,.35);background:rgba(255,70,100,.1);color:#ff9aaa;border-radius:8px;padding:8px 10px;font-size:10px;font-weight:800}
+@media(max-width:650px){.founder-form{grid-template-columns:1fr}.rank-owners{padding:18px}.founder-panel{padding:16px}}
+
+
+/* ===== SYRANO SMP / RED EDITION — YENI TASARIM ===== */
+:root{
+  --bg:#070707;--panel:rgba(19,16,17,.92);--panel2:#171112;
+  --blue:#ff2638;--pink:#b30d20;--cyan:#ff5966;--electric:#ff9aa2;
+  --text:#fff7f7;--muted:#b7a6a8;--line:rgba(255,55,70,.20);--radius:16px;
+}
+html{scroll-padding-top:112px}
+body{
+  background:#070707!important;color:#fff7f7;
+  background-image:radial-gradient(ellipse at 85% 12%,rgba(173,10,28,.17),transparent 30%),
+    radial-gradient(ellipse at 8% 42%,rgba(255,35,55,.09),transparent 28%),
+    linear-gradient(180deg,#090708 0%,#10090b 48%,#070707 100%)!important;
+}
+body:before{
+  inset:-30%;opacity:.42;filter:blur(135px);
+  background:conic-gradient(from 35deg,rgba(255,35,55,.24),rgba(110,8,20,.12),rgba(255,100,105,.15),rgba(255,35,55,.24));
+  animation:syRedAura 34s linear infinite;
+}
+body:after{
+  background-image:linear-gradient(rgba(255,65,75,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,65,75,.025) 1px,transparent 1px),
+    radial-gradient(ellipse at 50% 0%,rgba(180,15,30,.12),transparent 48%),
+    linear-gradient(180deg,rgba(7,7,7,.28),#070707 88%);
+  background-size:48px 48px,48px 48px,auto,auto;
+}
+@keyframes syRedAura{to{transform:rotate(360deg)}}
+.gradient-text{background:linear-gradient(105deg,#fff 0%,#ff7a83 42%,#ed172e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.container{width:min(1240px,91%)}
+.launch-ticker{
+  height:34px;background:linear-gradient(90deg,#210609,#7d0b18,#210609);
+  border-bottom:1px solid rgba(255,70,80,.38);box-shadow:0 5px 24px rgba(190,10,30,.15)
+}
+.ticker-track{font-size:9px;letter-spacing:2.5px;color:#ffe9ea}
+.ticker-track b{color:#ff8b93;text-shadow:0 0 14px rgba(255,70,80,.6)}
+header{
+  top:34px!important;background:rgba(8,7,8,.91);
+  border-bottom:1px solid rgba(255,65,75,.19);
+  box-shadow:0 12px 38px rgba(0,0,0,.42)
+}
+.nav{min-height:82px;height:auto;padding:10px 0}
+.brand{font-size:22px;letter-spacing:2px}
+.brand-icon{
+  width:43px;height:43px;border-radius:10px;
+  background:linear-gradient(145deg,#ff3447,#8e0718);color:white;
+  border:1px solid rgba(255,190,195,.28);
+  box-shadow:0 0 0 5px rgba(255,45,60,.06),0 0 30px rgba(255,35,55,.22)
+}
+.navlinks{gap:4px}
+.navlinks a{
+  color:#c7b8ba;padding:11px 10px;border-radius:7px;
+  font-size:10px;letter-spacing:1px
+}
+.navlinks a:hover{color:white;background:rgba(255,45,60,.10)}
+.btn{
+  border-radius:8px;color:white;
+  background:linear-gradient(110deg,#e51b31,#9e0b1d);
+  border:1px solid rgba(255,130,140,.25);
+  box-shadow:0 8px 25px rgba(190,10,30,.17);
+  letter-spacing:1px
+}
+.btn.secondary{
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,100,110,.24);
+  color:#f5dfe1;box-shadow:none
+}
+.btn:hover{box-shadow:0 12px 34px rgba(255,30,50,.24),0 0 24px rgba(255,60,70,.12)}
+.hero{
+  min-height:760px;padding:178px 0 90px;isolation:isolate;overflow:hidden
+}
+.hero:before{
+  content:"";position:absolute;width:620px;height:620px;left:-340px;top:100px;
+  border:1px solid rgba(255,60,70,.10);border-radius:50%;
+  box-shadow:0 0 0 55px rgba(255,60,70,.018),0 0 0 110px rgba(255,60,70,.012);z-index:-1
+}
+.hero-grid{grid-template-columns:1.02fr .98fr;gap:38px}
+.eyebrow{
+  border-radius:5px;background:rgba(255,50,65,.07);
+  border-color:rgba(255,75,85,.3);color:#ff9299;
+  font-size:9px;letter-spacing:2px
+}
+.dot{background:#ff394c;box-shadow:0 0 14px #ff394c}
+.hero-kicker{color:#ff6b76}
+.hero h1{font-size:clamp(56px,7.4vw,96px);letter-spacing:-6px;text-shadow:0 15px 60px rgba(0,0,0,.5)}
+.hero h1 .gradient-text{background:linear-gradient(100deg,#fff 0%,#ff7781 44%,#e9142c 100%);-webkit-background-clip:text;background-clip:text}
+.hero-copy>p{color:#bcaeb0}
+.hero-proof b{color:#fff0f1}.proof-date{color:#ff7c86}
+.proof-avatars i{background:linear-gradient(135deg,#ff3347,#8b0b1a);border-color:#17090b}
+.proof-avatars i:nth-child(2){background:linear-gradient(135deg,#c30e27,#ff7781)}
+.proof-avatars i:nth-child(3){background:linear-gradient(135deg,#ff9ca3,#a10c20)}
+.hero-visual{isolation:isolate}
+.visual-glow{background:linear-gradient(135deg,rgba(255,30,50,.27),rgba(110,5,20,.20))}
+.world-window{
+  border:1px solid rgba(255,85,95,.32);border-radius:13px;
+  background:rgba(15,9,11,.94);
+  box-shadow:0 35px 100px rgba(0,0,0,.58),0 0 60px rgba(210,10,30,.12)
+}
+.window-top{background:rgba(255,255,255,.035);border-bottom-color:rgba(255,80,90,.16);color:#aa9295}
+.window-dots i{background:#ff4b5c}.window-dots i:nth-child(2){background:#ff9b75}.window-dots i:nth-child(3){background:#a3a3a3}
+.window-top b{color:#ff7781}
+.voxel-scene{background:linear-gradient(180deg,#160b12 0%,#40111c 47%,#281016 68%,#13090d 100%)}
+.voxel-scene:before{background:linear-gradient(110deg,transparent 35%,rgba(255,80,90,.08) 50%,transparent 65%),radial-gradient(ellipse at 50% 100%,rgba(255,25,45,.22),transparent 55%)}
+.scene-sun{background:linear-gradient(135deg,#ffb0a2,#ff3048);box-shadow:0 0 60px rgba(255,40,60,.5)}
+.mountain{border-bottom-color:#35101a;filter:drop-shadow(0 0 18px rgba(255,30,50,.12))}
+.mountain-back{border-bottom-color:#48111e}.mountain-front{border-bottom-color:#260b13}
+.scene-ground{background:linear-gradient(180deg,#541522,#2c0d15 55%,#18080d);border-top-color:rgba(255,85,95,.22)}
+.scene-water{background:linear-gradient(180deg,rgba(255,70,80,.24),rgba(160,10,30,.08));border-top-color:rgba(255,90,100,.38)}
+.voxel-tower{background:repeating-linear-gradient(0deg,#5c1a27 0 27px,#862333 27px 30px);border-color:#210910}
+.voxel-tower:before{background:#a92a3a}
+.floating-chip{background:rgba(17,8,11,.9);border-color:rgba(255,75,85,.25);color:#f6dfe1}
+.floating-chip strong{color:#ff818b}
+.quick-stats{border-top:1px solid rgba(255,70,80,.13);border-bottom:1px solid rgba(255,70,80,.13)}
+.quick-stats-grid>div{border-color:rgba(255,70,80,.13)}
+.quick-icon{background:rgba(255,40,55,.1);color:#ff7b85}
+.quick-stats b{color:#fff0f1}
+section{padding:86px 0}
+.section-head .tag{color:#ff7b85}
+.section-head h2{letter-spacing:-1.5px}
+.section-head p{color:#b6a5a8}
+.feature,.rank,.notice,.players-panel,.profile-box,.world{
+  border:1px solid rgba(255,65,75,.16);
+  background:linear-gradient(145deg,rgba(25,14,17,.94),rgba(11,8,10,.94));
+  box-shadow:0 18px 55px rgba(0,0,0,.24)
+}
+.feature{position:relative;overflow:hidden}
+.feature:after{background:rgba(255,35,55,.09)}
+.feature:hover,.rank:hover,.notice:hover{border-color:rgba(255,80,90,.4);box-shadow:0 18px 50px rgba(190,10,30,.12)}
+.feature-icon{background:linear-gradient(135deg,rgba(255,40,55,.18),rgba(120,8,22,.15));border-color:rgba(255,80,90,.2)}
+.feature p,.rank ul,.notice p,.world-copy p{color:#b5a4a7}
+#world{padding-top:35px}
+.world{background:linear-gradient(120deg,rgba(27,13,17,.96),rgba(13,8,10,.94));border-color:rgba(255,70,80,.2)}
+.world-art{
+  background:radial-gradient(circle at 50% 35%,rgba(255,65,80,.2),transparent 35%),linear-gradient(145deg,#35101a,#170b10 70%);
+  border-color:rgba(255,80,90,.2)
+}
+.world-art:before{background:rgba(255,35,55,.24)}
+.world-art:after{background:rgba(130,5,22,.22)}
+.world-symbol{color:#ff9aa2;text-shadow:0 0 35px #ff2638,0 0 75px #a30a20}
+.world-points div{background:rgba(255,255,255,.025);border-color:rgba(255,80,90,.15);color:#f0dfe1}
+.players-panel,.profile-box{background:linear-gradient(145deg,rgba(25,14,17,.94),rgba(11,8,10,.94));border-color:rgba(255,65,75,.17)}
+.player{background:rgba(255,255,255,.025);border-color:rgba(255,70,80,.13)}
+.player:hover{border-color:rgba(255,80,90,.35)}
+.player-badge{color:#ff818b}
+.avatar{background:linear-gradient(135deg,#ed1c34,#7d091a)}
+.profile-avatar{border:2px solid rgba(255,80,90,.48);box-shadow:0 0 30px rgba(220,15,35,.18)}
+.rank{background:linear-gradient(150deg,rgba(28,14,18,.97),rgba(11,8,10,.96));border-color:rgba(255,65,75,.17)}
+.rank.featured{background:linear-gradient(155deg,rgba(65,12,22,.88),rgba(18,9,12,.96));border-color:rgba(255,70,85,.48);box-shadow:0 20px 60px rgba(200,10,30,.10)}
+.rank-top{color:#ff8790}
+.rank .price{color:#ff818b}
+.rank li:before{color:#ff5966}
+.notice{background:linear-gradient(130deg,rgba(25,14,17,.94),rgba(11,8,10,.94));border-color:rgba(255,65,75,.15)}
+.notice-icon{background:rgba(255,35,55,.1)}
+#control .players-panel{padding:32px}
+footer{background:rgba(5,4,5,.72);border-top:1px solid rgba(255,65,75,.16)}
+.footer-inner a:hover{color:#ff818b}
+.modal{background:rgba(4,2,3,.86)}
+.modal-card{background:linear-gradient(145deg,#241015,#0d080a);border:1px solid rgba(255,80,90,.28)}
+.field label{color:#e2c9cc}
+.field input{background:#10090c;border-color:rgba(255,80,90,.2)}
+.field input:focus{border-color:#ff5966;box-shadow:0 0 0 3px rgba(255,55,70,.09)}
+.close{color:#d4b9bc}
+#toast{background:#260e14;border-color:rgba(255,80,90,.45)}
+#intro{background:radial-gradient(ellipse at 50% 48%,#3b1019 0,#10080b 45%,#050405 100%)}
+.intro-logo{background:linear-gradient(100deg,#fff 0%,#ff7a83 44%,#e9142c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.intro-sub{color:#c5aeb1}
+@media(max-width:850px){
+  header{top:34px!important}
+  .navlinks{background:rgba(12,7,9,.98);border-bottom:1px solid rgba(255,70,80,.2)}
+}
+@media(max-width:650px){
+  .hero{padding-top:128px}
+  .hero h1{letter-spacing:-4px}
+  .rank.featured{transform:none}
+}
+@media(prefers-reduced-motion:reduce){body:before{animation:none!important}}
+
+
+/* ===== SYRANO ORIGINAL NETWORK DESIGN ===== */
+:root{
+  --bg:#07111d;--panel:rgba(12,26,42,.92);--panel2:#10263b;
+  --blue:#5c9dff;--pink:#9c7cff;--cyan:#59e5c4;--electric:#b6ffdf;
+  --text:#f2fbff;--muted:#9db3c6;--line:rgba(113,205,205,.17);--radius:18px;
+}
+body{
+  background:#07111d!important;color:#f2fbff;
+  background-image:radial-gradient(ellipse at 82% 8%,rgba(65,147,180,.17),transparent 32%),
+    radial-gradient(ellipse at 12% 45%,rgba(92,157,255,.10),transparent 30%),
+    linear-gradient(180deg,#07111d 0%,#091827 52%,#060e18 100%)!important;
+}
+body:before{
+  background:conic-gradient(from 35deg,rgba(89,229,196,.13),rgba(92,157,255,.13),rgba(156,124,255,.10),rgba(89,229,196,.13));
+  opacity:.5;filter:blur(140px);animation:syNetworkAura 38s linear infinite;
+}
+body:after{
+  background-image:linear-gradient(rgba(100,200,210,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(100,200,210,.018) 1px,transparent 1px),
+    radial-gradient(ellipse at 50% 0%,rgba(58,156,174,.12),transparent 48%),
+    linear-gradient(180deg,rgba(7,17,29,.2),#07111d 90%);
+  background-size:52px 52px,52px 52px,auto,auto;
+}
+@keyframes syNetworkAura{to{transform:rotate(360deg)}}
+.gradient-text{
+  background:linear-gradient(105deg,#eafffa 0%,#59e5c4 46%,#7eabff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+header{background:rgba(5,15,26,.91)!important;border-bottom-color:rgba(89,229,196,.16)!important}
+.brand-icon{background:linear-gradient(135deg,#59e5c4,#397fe8)!important;box-shadow:0 0 25px rgba(89,229,196,.22)!important}
+.btn{background:linear-gradient(110deg,#2c9e9b,#397fe8)!important;color:#f7ffff!important}
+.btn.secondary{background:rgba(255,255,255,.045)!important;border:1px solid rgba(113,205,205,.22)!important}
+.eyebrow{color:#9af5df;border-color:rgba(89,229,196,.28);background:rgba(89,229,196,.06)}
+.dot{background:#59e5c4;box-shadow:0 0 13px #59e5c4}
+.hero h1 .gradient-text{background:linear-gradient(100deg,#effffb,#59e5c4 48%,#7eabff)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.hero-kicker,.section-head .tag,.tag,.server-label{color:#72e8cf!important}
+.glass,.feature,.rank,.notice,.players-panel,.profile-box,.world{
+  background:linear-gradient(145deg,rgba(13,32,49,.94),rgba(7,19,32,.96))!important;
+  border-color:rgba(113,205,205,.16)!important;
+}
+.feature:hover,.rank:hover,.notice:hover{border-color:rgba(89,229,196,.42)!important;box-shadow:0 18px 50px rgba(28,160,148,.12)!important}
+.world-art{background:radial-gradient(circle at 50% 35%,rgba(89,229,196,.17),transparent 35%),linear-gradient(145deg,#10354a,#0b1b2c 70%)!important}
+.world-symbol{color:#aaffea;text-shadow:0 0 35px #2c9e9b,0 0 75px rgba(89,229,196,.3)}
+.rank.featured{border-color:rgba(89,229,196,.42)!important;background:linear-gradient(155deg,rgba(16,52,65,.98),rgba(8,20,34,.97))!important;box-shadow:0 20px 60px rgba(35,170,150,.11)!important}
+.rank-top,.rank .price,.rank li:before,.player-badge{color:#79ecd4!important}
+.profile-avatar{border-color:rgba(89,229,196,.45)!important}
+footer{background:rgba(4,12,21,.85)!important;border-top-color:rgba(89,229,196,.15)!important}
+.modal-card{background:linear-gradient(145deg,#102a3d,#081523)!important;border-color:rgba(89,229,196,.25)!important}
+.field input:focus{border-color:#59e5c4!important;box-shadow:0 0 0 3px rgba(89,229,196,.08)!important}
+#toast{background:#102a3d!important;border-color:rgba(89,229,196,.38)!important}
+.intro-logo{background:linear-gradient(100deg,#f3fffb,#59e5c4 48%,#7eabff)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+#intro{background:radial-gradient(ellipse at 50% 48%,#12414c 0,#081522 48%,#030810 100%)!important}
+
+/* New network sections */
+.network-section{padding-top:74px}
+.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mode-card{overflow:hidden;border:1px solid rgba(113,205,205,.17);border-radius:19px;background:linear-gradient(150deg,rgba(15,37,54,.96),rgba(7,18,31,.98));box-shadow:0 20px 55px rgba(0,0,0,.2);transition:.28s}
+.mode-card:hover{transform:translateY(-7px);border-color:rgba(89,229,196,.4);box-shadow:0 24px 60px rgba(31,145,139,.12)}
+.mode-topline{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 0}
+.mode-icon{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(89,229,196,.1);border:1px solid rgba(89,229,196,.2);color:#8cf3db;font-size:17px}
+.mode-status{font-size:8px;letter-spacing:1.4px;font-weight:900;color:#9cf4df}
+.mode-status.soon{color:#aabbd1}
+.mode-art{height:150px;margin:14px 18px 0;border-radius:13px;position:relative;overflow:hidden;background:#0d2638}
+.survival-art{background:linear-gradient(180deg,#14334b 0%,#1b5362 62%,#122e37 100%)}
+.pixel-sun{position:absolute;right:18%;top:18px;width:42px;height:42px;border-radius:50%;background:#9bf0d9;box-shadow:0 0 35px rgba(89,229,196,.42)}
+.pixel-mountain{position:absolute;bottom:30px;left:-5%;width:110%;height:90px;background:#153c4c;clip-path:polygon(0 100%,18% 20%,31% 64%,53% 0,76% 70%,89% 28%,100% 100%)}
+.pixel-ground{position:absolute;bottom:0;left:0;right:0;height:38px;background:repeating-linear-gradient(90deg,#174d4a 0 25px,#1d6258 25px 50px);border-top:4px solid #367b68}
+.cross-art{display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,rgba(89,229,196,.16),transparent 50%),linear-gradient(135deg,#102d4a,#14213b)}
+.cross-cube{z-index:2;width:78px;height:78px;display:grid;place-items:center;border-radius:19px;border:1px solid rgba(89,229,196,.48);background:linear-gradient(145deg,rgba(89,229,196,.23),rgba(92,157,255,.16));font-size:38px;font-weight:900;color:#cafff0;box-shadow:0 0 40px rgba(89,229,196,.18);transform:rotate(-8deg)}
+.cross-orbit{position:absolute;width:180px;height:70px;border:1px solid rgba(126,171,255,.45);border-radius:50%;transform:rotate(-25deg)}
+.community-art{background:radial-gradient(circle at 50% 50%,rgba(156,124,255,.18),transparent 52%),linear-gradient(135deg,#182546,#102b3a)}
+.community-orb{position:absolute;border-radius:50%;filter:blur(1px)}
+.orb-one{width:95px;height:95px;left:20%;top:24px;background:rgba(89,229,196,.32);box-shadow:0 0 38px rgba(89,229,196,.18)}
+.orb-two{width:72px;height:72px;right:20%;bottom:18px;background:rgba(126,171,255,.3);box-shadow:0 0 38px rgba(126,171,255,.18)}
+.community-star{position:absolute;left:48%;top:39px;color:#e3fff8;font-size:48px;text-shadow:0 0 25px #59e5c4}
+.mode-content{padding:20px 21px 23px}
+.mode-kicker{font-size:9px;letter-spacing:2px;font-weight:900;color:#79ecd4}
+.mode-content h3{font-size:20px;letter-spacing:.4px;margin:9px 0}
+.mode-content p{font-size:12px;line-height:1.8;color:#a6bbcc;min-height:66px}
+.mode-link{display:inline-flex;gap:10px;align-items:center;margin-top:16px;font-size:10px;letter-spacing:1px;font-weight:900;color:#8af0d9}
+.mode-link span{font-size:16px;transition:.2s}
+.mode-link:hover span{transform:translate(3px,-3px)}
+.vote-section{padding-top:30px}
+.vote-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center;padding:34px;border-color:rgba(89,229,196,.23)!important;background:linear-gradient(115deg,rgba(12,42,55,.96),rgba(8,20,34,.98))!important}
+.vote-copy h2{font-size:clamp(27px,3vw,39px);margin:12px 0}
+.vote-copy p{max-width:520px;color:#a5bacb;font-size:13px;line-height:1.85}
+.vote-note{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:10px 13px;border:1px solid rgba(89,229,196,.18);border-radius:9px;background:rgba(89,229,196,.06);font-size:8px;letter-spacing:1px;font-weight:900;color:#aaf8e4}
+.vote-pulse{width:7px;height:7px;border-radius:50%;background:#70e6c9;box-shadow:0 0 12px #59e5c4}
+.vote-side{padding:20px;border:1px solid rgba(113,205,205,.16);border-radius:14px;background:rgba(3,12,22,.35)}
+.vote-side label{display:block;font-size:9px;letter-spacing:1.5px;font-weight:900;color:#9cf4df;margin-bottom:9px}
+.vote-side input,.player-search-wrap input{width:100%;padding:13px 14px;border-radius:10px;background:#071522;color:#f3fffc;border:1px solid rgba(113,205,205,.2);outline:none}
+.vote-side input:focus,.player-search-wrap input:focus{border-color:#59e5c4}
+.vote-actions{display:grid;gap:9px;margin-top:12px}
+.vote-actions .btn:disabled{opacity:.55;cursor:not-allowed;filter:saturate(.55)}
+.vote-side small{display:block;color:#8299ad;font-size:9px;line-height:1.6;margin-top:12px}
+.player-search-wrap{display:flex;align-items:center;gap:10px;margin:5px 0 18px;padding:0 13px;border:1px solid rgba(113,205,205,.18);border-radius:11px;background:rgba(4,14,24,.65);color:#8af0d9}
+.player-search-wrap input{border:0;background:transparent;padding:13px 0}
+.leaderboard-preview{display:flex;align-items:center;gap:22px;padding:25px}
+.leaderboard-symbol{flex:none;width:65px;height:65px;display:grid;place-items:center;border-radius:18px;background:rgba(89,229,196,.09);border:1px solid rgba(89,229,196,.2);color:#9cf4df;font-size:34px}
+.leaderboard-preview h3{font-size:19px;margin:7px 0}
+.leaderboard-preview p{font-size:12px;line-height:1.7;color:#9db3c6;max-width:650px}
+.leaderboard-preview .btn{margin-left:auto;white-space:nowrap}
+.creator-panel{display:flex;align-items:center;gap:22px;padding:27px}
+.creator-mark{flex:none;width:62px;height:62px;display:grid;place-items:center;border-radius:18px;background:rgba(126,171,255,.1);border:1px solid rgba(126,171,255,.22);color:#b7d2ff;font-size:25px}
+.creator-copy{flex:1}
+.creator-copy h3{font-size:18px;margin:7px 0}
+.creator-copy p{font-size:12px;line-height:1.8;color:#9db3c6;max-width:670px}
+@media(max-width:950px){
+  .mode-grid{grid-template-columns:repeat(2,1fr)}
+  .mode-card:last-child{grid-column:1/-1}
+}
+@media(max-width:850px){
+  .navlinks{max-height:calc(100vh - 90px);overflow:auto}
+  .vote-panel{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .mode-grid{grid-template-columns:1fr}
+  .mode-card:last-child{grid-column:auto}
+  .mode-content p{min-height:0}
+  .vote-panel{padding:20px;gap:20px}
+  .leaderboard-preview{align-items:flex-start;flex-wrap:wrap;padding:19px}
+  .leaderboard-preview .btn{margin-left:0;width:100%}
+  .creator-panel{align-items:flex-start;flex-direction:column;padding:21px}
+  .creator-panel .btn{width:100%}
+  .navlinks a{font-size:10px!important;padding:11px 9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body:before,.nav-date-track{animation:none!important}
+  .mode-card,.btn{transition:none!important}
+}
+
+
+/* SCROLL FIX: üst duyuru bandı ve menü sayfayla birlikte kayar */
+.launch-ticker{
+  position:relative!important;
+  top:auto!important;
+  left:auto!important;
+  width:100%!important;
+}
+header{
+  position:relative!important;
+  top:auto!important;
+  left:auto!important;
+  width:100%!important;
+}
+
+</style>
+
+<style id="syrano-pink-black-theme">
+:root{
+ --bg:#080509 !important;--panel:#130b13 !important;--panel2:#1b0d19 !important;
+ --blue:#ff2d8d !important;--pink:#ff2d8d !important;--cyan:#ff75b5 !important;
+ --electric:#ffc0dc !important;--text:#fff5fa !important;--muted:#b9a2af !important;
+ --line:rgba(255,65,151,.22) !important;--radius:23px;
+}
+html,body{background:#080509!important;color:#fff5fa!important}
+body:after{background-image:linear-gradient(rgba(255,45,141,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,45,141,.025) 1px,transparent 1px),radial-gradient(ellipse at 12% 15%,rgba(255,45,141,.15),transparent 34%),radial-gradient(ellipse at 88% 35%,rgba(255,45,141,.10),transparent 33%),linear-gradient(180deg,rgba(8,5,9,.65),#080509 85%)!important}
+.launch-ticker{background:linear-gradient(90deg,#100710,#260d1b,#100710)!important;border-color:rgba(255,75,155,.35)!important;box-shadow:0 4px 25px rgba(255,45,141,.10)!important}
+.ticker-track b,.tag,.section-head .tag{color:#ff75b5!important}
+.nav,.navlinks{background-color:#0b070c!important}
+.navlinks a:hover{background:rgba(255,65,151,.10)!important;color:#fff!important}
+.brand-icon,.btn,.hero-primary,.rank .btn{background:linear-gradient(110deg,#b90f60,#ff4d9d)!important;color:#fff!important;box-shadow:0 8px 26px rgba(255,45,141,.18)!important}
+.btn.cyan{background:linear-gradient(110deg,#b90f60,#ff75b5)!important;color:#fff!important}
+.hero-kicker,.chip-bottom,.rank li:before{color:#ff75b5!important}
+.hero h1 .gradient-text{background:linear-gradient(100deg,#ffb0d1 0%,#ff4d9d 48%,#c21868 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.hero-copy>p,.hero p,.feature p,.section-head p{color:#b9a2af!important}
+.proof-avatars i{background:linear-gradient(135deg,#b90f60,#ff75b5)!important;border-color:#100710!important}
+.proof-avatars i:nth-child(2),.proof-avatars i:nth-child(3){background:linear-gradient(135deg,#ff75b5,#7c174b)!important}
+.proof-date,.discord-mark,.quick-icon,.world-symbol,.window-icon,.rank-top,.rank .price,.player-badge{color:#ff8fbe!important}
+.dot,.chip-pulse{background:#ff4d9d!important;box-shadow:0 0 13px #ff4d9d!important}
+.visual-glow{background:linear-gradient(135deg,rgba(255,45,141,.28),rgba(125,12,66,.2))!important}
+.world-window,.players-panel,.profile-box,.feature,.rank,.modal-card,.quick-stats-grid,.world{background:linear-gradient(145deg,rgba(31,13,27,.94),rgba(12,7,12,.96))!important;border-color:rgba(255,65,151,.20)!important}
+.voxel-scene{background:linear-gradient(180deg,#170a18 0%,#45152f 48%,#241020 100%)!important}
+.voxel-scene:before{background:linear-gradient(110deg,transparent 35%,rgba(255,117,181,.09) 50%,transparent 65%),radial-gradient(ellipse at 50% 100%,rgba(255,45,141,.22),transparent 55%)!important}
+.scene-sun{background:linear-gradient(135deg,#ffc0dc,#ff3d91)!important;box-shadow:0 0 60px rgba(255,62,145,.45)!important}
+.mountain{border-bottom-color:#391329!important}.mountain-back{border-bottom-color:#4b1734!important}.mountain-front{border-bottom-color:#260d20!important}
+.scene-ground{background:linear-gradient(180deg,#51203b,#2b1022 55%,#160a14)!important;border-color:rgba(255,117,181,.2)!important}
+.voxel-water{background:linear-gradient(180deg,rgba(255,117,181,.24),rgba(255,45,141,.06))!important;border-color:rgba(255,117,181,.35)!important}
+.voxel-tower{background:repeating-linear-gradient(0deg,#4c1b38 0 27px,#70264d 27px 30px)!important;border-color:#210d1b!important}
+.voxel-tower:before{background:#ff4d9d!important;box-shadow:0 0 20px #ff4d9d!important}
+.voxel-tower i{background:#ffc0dc!important;box-shadow:24px 0 #ffc0dc,0 39px #ffc0dc,24px 39px #ffc0dc!important}
+.voxel-tree i,.voxel-tree b{background:#74234c!important}
+.floating-chip{background:rgba(20,8,17,.94)!important;border-color:rgba(255,117,181,.25)!important;color:#ffe5f0!important}
+.quick-stats-grid{background:linear-gradient(110deg,rgba(35,13,29,.9),rgba(16,8,15,.9))!important}
+.quick-stats-grid>div{border-color:rgba(255,65,151,.14)!important}
+.feature:hover,.player:hover{border-color:rgba(255,75,155,.48)!important}
+.feature-icon,.quick-icon{background:linear-gradient(135deg,rgba(255,45,141,.2),rgba(124,18,69,.2))!important;border-color:rgba(255,117,181,.2)!important}
+.world-art{background:radial-gradient(circle at 50% 35%,rgba(255,117,181,.18),transparent 35%),linear-gradient(145deg,#2a1022,#100911 70%)!important;border-color:rgba(255,117,181,.2)!important}
+.world-art:before{background:rgba(255,45,141,.22)!important}.world-art:after{background:rgba(124,18,69,.22)!important}
+.world-points div,.player{border-color:rgba(255,65,151,.15)!important}
+.rank.featured{background:linear-gradient(155deg,rgba(68,17,45,.9),rgba(17,8,15,.96))!important;border-color:rgba(255,62,145,.52)!important;box-shadow:0 20px 60px rgba(255,45,141,.09)!important}
+footer{background:rgba(8,5,9,.9)!important;border-color:rgba(255,65,151,.16)!important}
+.modal{background:rgba(5,2,6,.86)!important}.field input{background:#100811!important;border-color:rgba(255,65,151,.22)!important}.field input:focus{border-color:#ff4d9d!important;box-shadow:0 0 0 3px rgba(255,77,157,.10)!important}
+#intro{background:radial-gradient(ellipse at 50% 48%,#3b1029 0,#100710 45%,#050306 100%)!important}
+@media(max-width:850px){.navlinks{background:#100710!important;border-color:rgba(255,65,151,.2)!important}}
+</style>
+
+</head>
+
+<body>
+
+<div id="intro">
+  <div>
+    <div class="intro-logo">SYRANO</div>
+    <div class="intro-sub">YOUR WORLD · YOUR RULES</div>
+  </div>
+</div>
+
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home">
+      <span class="brand-icon">S</span>
+      <span>SYRANO <span class="gradient-text">SMP</span></span>
+    </a>
+
+    <nav class="navlinks" id="navlinks">
+      <a href="#home">ANA SAYFA</a>
+      <a href="#modes">MODLAR</a>
+      <a href="#world">DÜNYA</a>
+      <a href="#vote">OY VER</a>
+      <a href="#players">OYUNCULAR</a>
+      <a href="#market">MARKET</a>
+      <a href="#sponsors">SPONSOR</a>
+      <a href="#notifications">DUYURULAR</a>
+      <a href="#community">TOPLULUK</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="nav-auth-area">
+        <div class="nav-auth-buttons">
+          <button class="btn secondary" id="loginNav" onclick="openAuth('login')">GİRİŞ YAP</button>
+          <button class="btn" id="registerNav" onclick="openAuth('register')">KAYIT OL</button>
+        </div>
+        <div class="nav-launch-date" aria-label="SYRANO SMP açılış tarihi">
+          <div class="nav-date-track">
+            <span>✦ SYRANO SMP BÜYÜK AÇILIŞ</span>
+            <strong>15–20 ARALIK 2026</strong>
+            <span>✦ YENİ SEZON</span>
+            <strong>15–20 ARALIK 2026</strong>
+          </div>
+        </div>
+      </div>
+      <button class="menu-btn" onclick="toggleMenu()" aria-label="Menüyü aç">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="dot"></span> TÜRKİYE'NİN YENİ SMP DENEYİMİ</div>
+      <div class="hero-kicker">YOUR WORLD. YOUR RULES.</div>
+      <h1>SADECE<br>OYNA<span class="gradient-text">MA.</span><br><span class="gradient-text">İZ BIRAK.</span></h1>
+      <p>SYRANO SMP dünyasına adım at. Kendi üssünü kur, ekonomini büyüt, dostlarınla takım ol ve her macerada kendi hikâyeni yaz.</p>
+      <div class="hero-buttons">
+        <a class="btn hero-primary" href="#world">DÜNYAYI KEŞFET <span>↗</span></a>
+        <a class="btn secondary hero-discord" href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener"><span class="discord-mark">◈</span> DISCORD'A KATIL</a>
+      </div>
+      <div class="hero-proof"><span class="proof-avatars"><i>S</i><i>M</i><i>X</i></span><span><b>SYRANO TOPLULUĞU</b><small>Macera burada başlıyor.</small></span><span class="proof-line"></span><span class="proof-date">SEZON 01 · 2026</span></div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="visual-glow"></div>
+      <div class="floating-chip chip-top"><span class="chip-pulse"></span> YENİ SEZON · 2026</div>
+      <div class="world-window">
+        <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>SYRANO SMP / WORLD-01</span><b>LIVE SOON</b></div>
+        <div class="voxel-scene">
+          <div class="scene-sun"></div><div class="scene-moon"></div>
+          <div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
+          <div class="voxel-tower"><i></i><i></i><i></i><i></i></div>
+          <div class="voxel-tree tree-a"><i></i><b></b></div><div class="voxel-tree tree-b"><i></i><b></b></div>
+          <div class="scene-ground"></div><div class="scene-water"></div>
+          <div class="scene-caption"><small>EXPLORE THE UNKNOWN</small><strong>YOUR NEXT<br>ADVENTURE.</strong></div>
+</div>
+        <div class="window-bottom"><div><span class="tiny-label">SYRANO SMP NETWORK</span><strong>SEZON 01 · YAKINDA</strong></div><div class="window-icon">✦</div></div>
+      </div>
+      <div class="floating-chip chip-bottom"><span>✦</span> JAVA + BEDROCK DESTEĞİ</div>
+      <div class="visual-ring ring-a"></div><div class="visual-ring ring-b"></div>
+    </div>
+  </div>
+</section>
+
+<section class="quick-stats" aria-label="SYRANO SMP özellikleri">
+  <div class="container quick-stats-grid">
+    <div><span class="quick-icon">⚔</span><span><b>PVP ARENASI</b><small>Rekabet ve mücadele</small></span></div>
+    <div><span class="quick-icon">◇</span><span><b>OYUNCU EKONOMİSİ</b><small>Ticaretini kendin yönet</small></span></div>
+    <div><span class="quick-icon">▦</span><span><b>ÖZEL DÜNYA</b><small>Kendi hikâyeni oluştur</small></span></div>
+    <div><span class="quick-icon">✧</span><span><b>TOPLULUK</b><small>Birlikte daha güçlü</small></span></div>
+  </div>
+</section>
+
+<section id="connect" class="connect-section">
+  <div class="container">
+    <div class="connect-panel glass">
+      <div class="connect-copy">
+        <div class="tag">JOIN THE SERVER</div>
+        <h2>SYRANO DÜNYASINA <span class="gradient-text">BAĞLAN.</span></h2>
+        <p>Sunucu açıldığında Java ve Bedrock bağlantı bilgileri burada yayınlanacak. Adresleri tek dokunuşla kopyalayabileceksin.</p>
+      </div>
+      <div class="connect-addresses">
+        <div class="connect-address">
+          <div>
+            <span class="connect-label">JAVA EDITION · SERVER IP</span>
+            <strong id="serverAddress">AÇILIŞTA AÇIKLANACAK</strong>
+          </div>
+          <button class="copy-ip-btn" type="button" onclick="copyIP('java')" aria-label="Java IP adresini kopyala">⧉</button>
+        </div>
+        <div class="connect-address">
+          <div>
+            <span class="connect-label">BEDROCK EDITION · SERVER ADDRESS</span>
+            <strong id="bedrockAddress">AÇILIŞTA AÇIKLANACAK</strong>
+            <small id="bedrockPortLabel">Port: Açılışta açıklanacak</small>
+          </div>
+          <button class="copy-ip-btn" type="button" onclick="copyIP('bedrock')" aria-label="Bedrock adresini kopyala">⧉</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="modes" class="network-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">SYRANO NETWORK</div>
+      <h2>OYUNUN <span class="gradient-text">MERKEZİ</span></h2>
+      <p>Tek bir topluluk, birlikte büyüyen yepyeni bir macera.</p>
+    </div>
+    <div class="mode-grid">
+      <article class="mode-card mode-main">
+        <div class="mode-topline"><span class="mode-icon">✦</span><span class="mode-status">ANA OYUN MODU</span></div>
+        <div class="mode-art survival-art"><span class="pixel-sun"></span><span class="pixel-mountain"></span><span class="pixel-ground"></span></div>
+        <div class="mode-content">
+          <span class="mode-kicker">SEZON 01</span>
+          <h3>SURVIVAL SMP</h3>
+          <p>Kendi üssünü kur, kaynaklarını topla, arkadaşlarınla takım ol ve SYRANO dünyasında kendi hikâyeni yaz.</p>
+          <a href="#connect" class="mode-link">SUNUCUYA KATIL <span>↗</span></a>
+        </div>
+      </article>
+      <article class="mode-card">
+        <div class="mode-topline"><span class="mode-icon">◇</span><span class="mode-status soon">CROSS-PLAY</span></div>
+        <div class="mode-art cross-art"><span class="cross-cube">S</span><span class="cross-orbit"></span></div>
+        <div class="mode-content">
+          <span class="mode-kicker">JAVA + BEDROCK</span>
+          <h3>TEK TOPLULUK</h3>
+          <p>Desteklenen Java ve Bedrock oyuncuları aynı toplulukta buluşsun. Bağlantı ayrıntıları açılışta duyurulacak.</p>
+          <a href="#connect" class="mode-link">BAĞLANTI BİLGİLERİ <span>↗</span></a>
+        </div>
+      </article>
+      <article class="mode-card">
+        <div class="mode-topline"><span class="mode-icon">⌁</span><span class="mode-status soon">SEZON BOYUNCA</span></div>
+        <div class="mode-art community-art"><span class="community-orb orb-one"></span><span class="community-orb orb-two"></span><span class="community-star">✦</span></div>
+        <div class="mode-content">
+          <span class="mode-kicker">ETKİNLİKLER & EKONOMİ</span>
+          <h3>TOPLULUK</h3>
+          <p>Oyuncu ticareti, topluluk etkinlikleri ve sezon boyunca açıklanacak sürprizlerle maceraya katıl.</p>
+          <a href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener" class="mode-link">DISCORD'A KATIL <span>↗</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="vote" class="vote-section">
+  <div class="container">
+    <div class="vote-panel glass">
+      <div class="vote-copy">
+        <div class="tag">SUPPORT THE SERVER</div>
+        <h2>SYRANO'YU <span class="gradient-text">DESTEKLE.</span></h2>
+        <p>Oylama bağlantıları sunucu açılışında eklenecek. Böylece doğru bağlantılardan oy verebilir ve varsa ödülleri takip edebilirsin.</p>
+        <div class="vote-note"><span class="vote-pulse"></span> OYLAMA SİSTEMİ AÇILIŞTA AKTİF OLACAK</div>
+      </div>
+      <div class="vote-side">
+        <label for="votePlayerName">MINECRAFT OYUNCU ADIN</label>
+        <input id="votePlayerName" type="text" maxlength="32" placeholder="Minecraft adını yaz">
+        <div class="vote-actions">
+          <button class="btn" type="button" disabled title="Oylama bağlantıları açılışta eklenecek">OY VERME YAKINDA</button>
+          <a class="btn secondary" href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener">DUYURULARI TAKİP ET</a>
+        </div>
+        <small>Oylama siteleri ve ödül koşulları henüz belirlenmedi.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">WHY SYRANO?</div>
+      <h2>OYUNUN <span class="gradient-text">YENİ SEVİYESİ</span></h2>
+      <p>Macera, rekabet ve topluluk tek bir dünyada buluşuyor.</p>
+    </div>
+
+    <div class="features">
+      <article class="glass feature">
+        <div class="feature-icon">⚔️</div>
+        <h3>Rekabetçi PvP</h3>
+        <p>Diğer oyuncularla mücadele et, yeteneklerini göster ve savaş alanında adını duyur.</p>
+      </article>
+      <article class="glass feature">
+        <div class="feature-icon">💎</div>
+        <h3>Oyuncu Ekonomisi</h3>
+        <p>Ticaret yap, kaynaklarını değerlendir ve kendi ekonomik gücünü oluştur.</p>
+      </article>
+      <article class="glass feature">
+        <div class="feature-icon">🏰</div>
+        <h3>Özgür Hayatta Kalma</h3>
+        <p>Kendi üssünü kur, keşfe çık ve dünyada kendi izini bırak.</p>
+      </article>
+      <article class="glass feature">
+        <div class="feature-icon">🛡️</div>
+        <h3>Güvenli Alanlar</h3>
+        <p>Desteklenen koruma sistemleriyle yapılarını ve emeklerini koru.</p>
+      </article>
+      <article class="glass feature">
+        <div class="feature-icon">🌐</div>
+        <h3>SYRANO Topluluğu</h3>
+        <p>Duyuruları takip et, Discord'a katıl ve topluluğun bir parçası ol.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="world">
+  <div class="container">
+    <div class="glass world">
+      <div class="world-art"><div class="world-symbol">✦</div></div>
+      <div class="world-copy">
+        <div class="tag gradient-text">ENTER THE WORLD</div>
+        <h2>BU DÜNYA <span class="gradient-text">SENİN.</span></h2>
+        <p>SYRANO SMP'de kendi yolunu çiz. Arkadaşlarınla takım kur, keşfedilmemiş alanlara git ve kendi hikâyeni oluştur.</p>
+        <div class="world-points">
+          <div>✦ Survival deneyimi</div>
+          <div>✦ Oyuncu ekonomisi</div>
+          <div>✦ PvP mücadeleleri</div>
+          <div>✦ Topluluk etkinlikleri</div>
+        </div>
+        <a class="btn" href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener">TOPLULUĞA KATIL ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="players">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">SYRANO COMMUNITY</div>
+      <h2>OYUNCU <span class="gradient-text">MERKEZİ</span></h2>
+      <p>SYRANO topluluğundaki profilleri keşfet.</p>
+    </div>
+    <div class="glass players-panel">
+      <div class="panel-title">
+        <h3>Oyuncu profilleri</h3>
+        <span class="muted" style="font-size:11px" id="playerCount">Yükleniyor...</span>
+      </div>
+      <div class="player-search-wrap">
+        <span>⌕</span>
+        <input id="playerSearch" type="search" placeholder="Oyuncu veya Minecraft adı ara..." aria-label="Oyuncu ara">
+      </div>
+      <div class="player-list" id="playerList">
+        <p class="muted">Oyuncular yükleniyor...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="leaderboard" class="leaderboard-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">COMMUNITY RANKINGS</div>
+      <h2>OYUNCU <span class="gradient-text">SIRALAMASI</span></h2>
+      <p>Oyun içi istatistik bağlantısı tamamlandığında gerçek sıralama burada gösterilecek.</p>
+    </div>
+    <div class="leaderboard-preview glass">
+      <div class="leaderboard-symbol">✧</div>
+      <div>
+        <span class="mode-kicker">SEZON 01 · İSTATİSTİKLER</span>
+        <h3>SIRALAMA ÇOK YAKINDA</h3>
+        <p>En çok oynayanlar, en yüksek seviyeler ve sezon başarıları oyun içi veri sistemi bağlandıktan sonra otomatik listelenecek.</p>
+      </div>
+      <a href="#players" class="btn secondary">OYUNCULARI GÖR</a>
+    </div>
+  </div>
+</section>
+
+<section id="profile">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">YOUR IDENTITY</div>
+      <h2>SYRANO <span class="gradient-text">PROFİLİN</span></h2>
+      <p>Hesabını yönet ve oyuncu profilini oluştur.</p>
+    </div>
+    <div class="discord-connect-panel">
+      <div class="discord-connect-copy">
+        <span class="discord-connect-kicker">SYRANO ACCOUNT LINK</span>
+        <h3>Satın almadan önce Discord hesabını bağla</h3>
+        <p>VIP, ELITE, LEGEND ve SPONSOR işlemlerinde hesabını eşleştirebilmemiz için Discord bağlantını bir kez yapman yeterli.</p>
+        <p id="discordMainStatus" class="discord-main-status">Discord bağlantı durumu kontrol ediliyor...</p>
+      </div>
+      <button class="btn discord-connect-button" id="discordMainLinkBtn" type="button" onclick="linkDiscordAccount()">◈ DISCORD HESABINI BAĞLA</button>
+    </div>
+    <div class="glass profile-box">
+      <img class="profile-avatar" id="myAvatar" src="https://placehold.co/120x120/101a35/42d9ff?text=SYRANO" alt="Profil fotoğrafı">
+      <div>
+        <h3 id="myName">Henüz giriş yapmadın</h3>
+        <p id="myMinecraft">Giriş yaparak SYRANO profilini düzenleyebilirsin.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button class="btn" id="editProfileBtn" onclick="openProfile()" style="display:none">PROFİLİ DÜZENLE</button>
+          <button class="btn secondary" id="profileLoginBtn" onclick="openAuth('login')">GİRİŞ YAP</button>
+          <button class="btn secondary" id="logoutBtn" onclick="logout()" style="display:none">ÇIKIŞ YAP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="sponsors" class="sponsor-section">
+  <div class="container">
+    <div class="sponsor-heading">
+      <div class="sponsor-eyebrow">SYRANO PARTNER PROGRAM</div>
+      <h2>TOPLULUĞUN BİR PARÇASI OL. <span>SPONSOR OL.</span></h2>
+      <p>SYRANO'ya destek ol, sponsor listemizde yerini al. Başvurular şimdilik yetkili ekibimiz tarafından manuel incelenir.</p>
+    </div>
+    <div class="sponsor-layout">
+      <article class="sponsor-main-card">
+        <div class="sponsor-main-top"><span>✦ SYRANO SUPPORTER</span><span class="sponsor-open">BAŞVURUYA AÇIK</span></div>
+        <div class="sponsor-emblem">S<span>✦</span></div>
+        <h3>SYRANO SPONSOR</h3>
+        <p>Sponsor olduğunda web sitemizde sponsor olarak listelenirsin. Minecraft sunucumuz açıldığında, başvurun onaylanmışsa sponsor rütbeni yetkililerimiz manuel olarak tanımlar.</p>
+        <ul>
+          <li>Web sitesinde sponsor olarak görünme</li>
+          <li>Sponsor başvurusunun yetkili ekibince incelenmesi</li>
+          <li>Sunucu açılışında manuel SPONSOR rütbesi değerlendirmesi</li>
+        </ul>
+        <div class="sponsor-discord-note">Sponsor başvurusu yapmadan önce SYRANO hesabından Discord bağlantını tamamla.</div>
+        <a class="sponsor-apply" href="#profile">ÖNCE DISCORD HESABINI BAĞLA <span>↗</span></a>
+        <a class="sponsor-apply" href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener" style="margin-top:9px">SPONSORLUK HAKKINDA BİLGİ AL <span>↗</span></a>
+      </article>
+      <aside class="sponsor-side">
+        <div class="sponsor-side-card">
+          <span class="sponsor-side-icon">01</span>
+          <div><b>BAŞVURU</b><p>Sponsor olmak istediğini bize ilet.</p></div>
+        </div>
+        <div class="sponsor-side-card">
+          <span class="sponsor-side-icon">02</span>
+          <div><b>İNCELEME</b><p>Yetkililer başvurunu ve bilgilerini kontrol eder.</p></div>
+        </div>
+        <div class="sponsor-side-card">
+          <span class="sponsor-side-icon">03</span>
+          <div><b>ONAY</b><p>Onaylanan sponsorlar web sitesinde listelenir. Oyun içi rütbe sunucu açılınca manuel verilir.</p></div>
+        </div>
+        <div class="sponsor-note">Şu an otomatik ödeme veya otomatik Minecraft rütbe aktarımı bulunmuyor. Satın alma sistemi daha sonra eklenecek.</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="market">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">SYRANO STORE</div>
+      <h2>SYRANO <span class="gradient-text">MARKET</span></h2>
+      <p>Rütbeler hakkında bilgi almak için Discord üzerinden yetkililere ulaş.</p>
+    </div>
+    <div class="market-grid">
+      <article class="glass rank">
+        <div class="rank-top">STARTER RANK</div>
+        <h3>VIP</h3>
+        <p class="muted">SYRANO dünyasına sağlam bir başlangıç.</p>
+        <div class="price">VIP</div>
+        <ul>
+          <li>Özel VIP sohbet etiketi</li>
+          <li>VIP oyuncu profili çerçevesi</li>
+          <li>Günlük ekstra ödül hakkı</li>
+          <li>Özel VIP kit / başlangıç paketi</li>
+          <li>VIP alanı ve topluluk rolü</li>
+        </ul>
+        <a class="btn" href="#profile">DISCORD HESABINI BAĞLA</a><p class="rank-discord-note">Bu bağlantı VIP, ELITE ve LEGEND işlemleri için gereklidir.</p>
+      </article>
+
+      <article class="glass rank featured">
+        <div class="rank-top">MOST POPULAR · ELITE</div>
+        <h3 class="gradient-text">ELITE</h3>
+        <p class="muted">Daha fazla konfor ve kişiselleştirme.</p>
+        <div class="price">ELITE</div>
+        <ul>
+          <li>VIP özelliklerinin tamamı</li>
+          <li>Özel ELITE sohbet etiketi</li>
+          <li>Geliştirilmiş günlük ödül</li>
+          <li>Özel kit ve kozmetik efektler</li>
+          <li>Ekstra ev / ışınlanma noktası</li>
+          <li>Öncelikli etkinlik kayıt hakkı</li>
+          <li>ELITE profil çerçevesi</li>
+        </ul>
+        <a class="btn" href="#profile">DISCORD HESABINI BAĞLA</a><p class="rank-discord-note">Bu bağlantı VIP, ELITE ve LEGEND işlemleri için gereklidir.</p>
+      </article>
+
+      <article class="glass rank">
+        <div class="rank-top">TOP TIER RANK</div>
+        <h3>LEGEND</h3>
+        <p class="muted">SYRANO'nun en üst seviye topluluk ayrıcalıkları.</p>
+        <div class="price">LEGEND</div>
+        <ul>
+          <li>ELITE özelliklerinin tamamı</li>
+          <li>Özel LEGEND sohbet etiketi</li>
+          <li>Özel LEGEND kit ve kozmetikler</li>
+          <li>Daha fazla ev / kişisel alan</li>
+          <li>Özel giriş mesajı ve profil rozeti</li>
+          <li>Etkinliklerde özel ödül kategorisi</li>
+          <li>Destek taleplerinde öncelik</li>
+          <li>LEGEND topluluk rolü</li>
+        </ul>
+        <a class="btn" href="#profile">DISCORD HESABINI BAĞLA</a><p class="rank-discord-note">Bu bağlantı VIP, ELITE ve LEGEND işlemleri için gereklidir.</p>
+      </article>
+    </div>
+    <div class="glass rank-owners">
+      <div class="rank-owners-head">
+        <div class="tag">SYRANO RANK HOLDERS</div>
+        <h3>RÜTBE <span class="gradient-text">SAHİPLERİ</span></h3>
+        <p class="muted" style="font-size:12px">Onaylanmış VIP, ELITE ve LEGEND oyuncuları.</p>
+      </div>
+      <div class="rank-owners-list" id="rankOwnersList"><p class="muted">Rütbe sahipleri yükleniyor...</p></div>
+    </div>
+    <div class="founder-panel" id="founderPanel">
+      <h3>✦ SYRANO KURUCU PANELİ</h3>
+      <p>Ödemeyi Discord üzerinden kontrol ettikten sonra oyuncuyu buradan ekle. Eklenen rütbe markette herkese görünür.</p>
+      <form class="founder-form" id="rankMemberForm">
+        <div><label for="rankMemberUsername">OYUNCU / MINECRAFT ADI</label><input id="rankMemberUsername" maxlength="32" required placeholder="Oyuncu adı"></div>
+        <div><label for="rankMemberRank">RÜTBE</label><select id="rankMemberRank"><option value="VIP">VIP</option><option value="ELITE">ELITE</option><option value="LEGEND">LEGEND</option></select></div>
+        <button class="btn" type="submit">RÜTBE EKLE</button>
+      </form>
+      <div class="founder-manage-list" id="founderRankList"><p class="muted">Yönetim listesi yükleniyor...</p></div>
+    </div>
+    <p class="muted" style="font-size:11px;text-align:center;margin-top:20px">Rütbe fiyatları ve oyun içi ayrıcalıklar yetkililer tarafından açıklanır. Bu sayfa ödeme almaz.</p>
+  </div>
+</section>
+
+<section id="notifications">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">LATEST UPDATES</div>
+      <h2>BİLDİRİM <span class="gradient-text">MERKEZİ</span></h2>
+      <p>SYRANO ile ilgili haberleri ve duyuruları buradan takip et.</p>
+    </div>
+    <div class="notice-grid">
+      <article class="glass notice">
+        <div class="notice-icon">📢</div>
+        <div><h3>SYRANO SMP'ye hoş geldin!</h3><p>Sunucu ve topluluk hakkındaki güncellemeler bu alanda paylaşılacak.</p></div>
+      </article>
+      <article class="glass notice">
+        <div class="notice-icon">💬</div>
+        <div><h3>Discord topluluğu</h3><p>Duyurular ve destek için resmi Discord sunucumuza katılabilirsin.</p></div>
+      </article>
+      <article class="glass notice">
+        <div class="notice-icon">🌐</div>
+        <div><h3>SYRANO web sitesi</h3><p>Profilini oluşturabilir, oyuncu profillerini inceleyebilir ve marketi keşfedebilirsin.</p></div>
+      </article>
+      <article class="glass notice">
+        <div class="notice-icon">✨</div>
+        <div><h3>Yeni güncellemeler</h3><p>Yeni özellikler eklendikçe bu bölüm güncellenecek.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="community" class="community-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="tag">CREATORS & COMMUNITY</div>
+      <h2>TOPLULUĞUN <span class="gradient-text">SAHNEDE.</span></h2>
+      <p>SYRANO'da içerik üreten oyunculara ve topluluk etkinliklerine özel alan.</p>
+    </div>
+    <div class="creator-panel glass">
+      <div class="creator-mark">▶</div>
+      <div class="creator-copy">
+        <span class="mode-kicker">SYRANO CREATORS</span>
+        <h3>YAYINCILAR BURADA BULUŞUYOR</h3>
+        <p>Resmî yayıncı listesi, başvurular açıldığında burada yayınlanacak. Yayıncı olmak istiyorsan Discord topluluğumuza katıl.</p>
+      </div>
+      <a class="btn" href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener">TOPLULUĞA KATIL ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="control">
+  <div class="container">
+    <div class="glass players-panel">
+      <div class="panel-title">
+        <div>
+          <div class="tag">ACCOUNT CENTER</div>
+          <h2 style="margin-top:8px">SYRANO <span class="gradient-text">KONTROL MERKEZİ</span></h2>
+        </div>
+        <span class="player-badge">PLAYER PANEL</span>
+      </div>
+      <p class="muted" style="font-size:13px;line-height:1.8">
+        Hesap bilgilerini ve oyuncu profilini yönetmek için önce giriş yap.
+        Sunucu yönetim işlemleri bu panelden henüz yapılmaz.
+      </p>
+      <button class="btn" style="margin-top:18px" onclick="openProfile()">PROFİL AYARLARI</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div><strong>SYRANO SMP</strong> <span class="gradient-text">© 2026</span> · Tüm hakları saklıdır.</div>
+    <div><a href="https://discord.gg/QU7tncZGu" target="_blank" rel="noopener">DISCORD</a> · <a href="#home">YUKARI ÇIK ↑</a></div>
+  </div>
+</footer>
+
+<!-- GİRİŞ / KAYIT -->
+<div class="modal" id="authModal">
+  <div class="modal-card">
+    <button class="close" onclick="closeModals()">×</button>
+    <h2 id="authTitle">Hesabına giriş yap</h2>
+    <p id="authDescription">SYRANO hesabına giriş yap ve profilini yönet.</p>
+    <form id="authForm">
+      <div class="field" id="usernameField" style="display:none">
+        <label>OYUNCU ADI</label>
+        <input id="authUsername" minlength="3" maxlength="20" placeholder="Oyuncu adın">
+      </div>
+      <div class="field">
+        <label>E-POSTA</label>
+        <input id="authEmail" type="email" required placeholder="ornek@mail.com" autocomplete="email">
+      </div>
+      <div class="field">
+        <label>ŞİFRE</label>
+        <input id="authPassword" type="password" required minlength="6" placeholder="En az 6 karakter" autocomplete="current-password">
+      </div>
+      <button class="btn" type="submit" id="authSubmit">GİRİŞ YAP</button>
+    </form>
+    <button class="btn secondary" onclick="discordLogin()" style="margin-top:10px">DISCORD İLE GİRİŞ</button>
+    <div class="switch-auth" id="authSwitch">Hesabın yok mu? <a href="#" onclick="openAuth('register');return false">Kayıt ol</a></div>
+  </div>
+</div>
+
+<!-- PROFİL DÜZENLE -->
+<div class="modal" id="profileModal">
+  <div class="modal-card">
+    <button class="close" onclick="closeModals()">×</button>
+    <h2>Profilini düzenle</h2>
+    <p>SYRANO oyuncu bilgilerini güncelle.</p>
+    <form id="profileForm">
+      <div class="field">
+        <label>OYUNCU ADI</label>
+        <input id="profileUsername" minlength="3" maxlength="20" required>
+      </div>
+      <div class="field">
+        <label>MINECRAFT ADI</label>
+        <input id="profileMinecraft" maxlength="32" placeholder="Minecraft kullanıcı adın">
+      </div>
+      <div class="field">
+        <label>PROFİL FOTOĞRAFI URL</label>
+        <input id="profileAvatar" type="url" placeholder="https://...">
+      </div>
+      <div class="field" style="gap:10px">
+        <label>DISCORD HESAP BAĞLANTISI</label>
+        <p id="discordLinkStatus" class="muted" style="font-size:12px;margin:0">Discord hesabı kontrol ediliyor...</p>
+        <button class="btn secondary" id="discordLinkBtn" type="button" onclick="linkDiscordAccount()">DISCORD HESABINI BAĞLA</button>
+      </div>
+      <button class="btn" type="submit">KAYDET</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ==============================
+   SYRANO AYARLARI
+   ============================== */
+
+const SUPABASE_URL = "https://kgkqmakxsxunkqqsmlgb.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_LFlsUmAKXzvJl1CX7YJctA_NvYzVz0y";
+const DISCORD_INVITE = "https://discord.gg/QU7tncZGu";
+
+// SQL kurulumunda kullandığın kurucu kullanıcı UUID'sini buraya da yaz.
+const SMX_FOUNDER_USER_ID = "BURAYA_SUPABASE_USER_ID";
+
+/* SUNUCU AÇILINCA SADECE BU 3 SATIRI DOLDUR. */
+const MINECRAFT_SERVER_IP = "JAVA_IP_BURAYA";
+const BEDROCK_SERVER_IP = "BEDROCK_IP_BURAYA";
+const BEDROCK_SERVER_PORT = "BEDROCK_PORT_BURAYA";
+
+/* ==============================
+   SUPABASE BAĞLANTISI
+   ============================== */
+
+let smxDB = null;
+let currentUser = null;
+let currentProfile = null;
+let authMode = "login";
+
+if (window.supabase && SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY) {
+  smxDB = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+} else {
+  console.error("Supabase kütüphanesi yüklenemedi.");
+}
+
+/* ==============================
+   GENEL İŞLEMLER
+   ============================== */
+
+function toast(message) {
+  const el = document.getElementById("toast");
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(window.smxToastTimer);
+  window.smxToastTimer = setTimeout(() => el.classList.remove("show"), 3000);
+}
+
+function toggleMenu() {
+  document.getElementById("navlinks").classList.toggle("open");
+}
+
+document.querySelectorAll(".navlinks a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navlinks").classList.remove("open");
+  });
+});
+
+function copyIP(type) {
+  const value = type === "bedrock" ? BEDROCK_SERVER_IP : MINECRAFT_SERVER_IP;
+  if (!value || value.includes("_BURAYA")) {
+    toast("Sunucu açıldığında bağlantı adresi burada yayınlanacak.");
+    return;
+  }
+  navigator.clipboard.writeText(value)
+    .then(() => toast("Sunucu adresi kopyalandı!"))
+    .catch(() => toast("Adres kopyalanamadı."));
+}
+
+document.getElementById("serverAddress").textContent =
+  MINECRAFT_SERVER_IP.includes("_BURAYA") ? "AÇILIŞTA AÇIKLANACAK" : MINECRAFT_SERVER_IP;
+document.getElementById("bedrockAddress").textContent =
+  BEDROCK_SERVER_IP.includes("_BURAYA") ? "AÇILIŞTA AÇIKLANACAK" : BEDROCK_SERVER_IP;
+document.getElementById("bedrockPortLabel").textContent =
+  BEDROCK_SERVER_PORT.includes("_BURAYA") ? "Port: Açılışta açıklanacak" : "Port: " + BEDROCK_SERVER_PORT;
+
+/* ==============================
+   AÇILIŞ ANİMASYONU
+   ============================== */
+
+function hideSMXIntro() {
+  const intro = document.getElementById("intro");
+  if (intro) intro.classList.add("hide");
+}
+
+// Sayfa kaynaklari gec yuklense veya bir CDN yanit vermese bile intro kapanir.
+setTimeout(hideSMXIntro, 2400);
+if (document.readyState === "complete") {
+  setTimeout(hideSMXIntro, 1700);
+} else {
+  window.addEventListener("load", hideSMXIntro, { once: true });
+}
+
+/* ==============================
+   MODALLAR
+   ============================== */
+
+function openAuth(mode) {
+  authMode = mode;
+  document.getElementById("authModal").classList.add("show");
+  document.getElementById("profileModal").classList.remove("show");
+
+  const register = mode === "register";
+  document.getElementById("authTitle").textContent =
+    register ? "SYRANO'ya katıl" : "Hesabına giriş yap";
+  document.getElementById("authDescription").textContent =
+    register ? "Yeni SYRANO hesabını oluştur." : "SYRANO hesabına giriş yap ve profilini yönet.";
+  document.getElementById("authSubmit").textContent =
+    register ? "HESAP OLUŞTUR" : "GİRİŞ YAP";
+  document.getElementById("usernameField").style.display =
+    register ? "grid" : "none";
+  document.getElementById("authUsername").required = register;
+  document.getElementById("authSwitch").innerHTML = register
+    ? 'Zaten hesabın var mı? <a href="#" onclick="openAuth(\'login\');return false">Giriş yap</a>'
+    : 'Hesabın yok mu? <a href="#" onclick="openAuth(\'register\');return false">Kayıt ol</a>';
+}
+
+function openProfile() {
+  if (!currentUser) {
+    openAuth("login");
+    return;
+  }
+  document.getElementById("profileModal").classList.add("show");
+  document.getElementById("authModal").classList.remove("show");
+
+  document.getElementById("profileUsername").value =
+    currentProfile?.username || "";
+  document.getElementById("profileMinecraft").value =
+    currentProfile?.minecraft_username || "";
+  document.getElementById("profileAvatar").value =
+    currentProfile?.avatar_url || "";
+  updateDiscordLinkStatus();
+}
+
+function closeModals() {
+  document.querySelectorAll(".modal").forEach(m => m.classList.remove("show"));
+}
+
+document.querySelectorAll(".modal").forEach(modal => {
+  modal.addEventListener("click", e => {
+    if (e.target === modal) closeModals();
+  });
+});
+
+/* ==============================
+   KAYIT VE GİRİŞ
+   ============================== */
+
+document.getElementById("authForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  if (!smxDB) {
+    toast("Supabase bağlantısı kurulamadı.");
+    return;
+  }
+
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const username = document.getElementById("authUsername").value.trim();
+
+  const submit = document.getElementById("authSubmit");
+  submit.disabled = true;
+  submit.textContent = "İŞLENİYOR...";
+
+  try {
+    if (authMode === "register") {
+      if (username.length < 3 || username.length > 20) {
+        throw new Error("Oyuncu adı 3-20 karakter olmalı.");
+      }
+
+      const { data, error } = await smxDB.auth.signUp({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      if (data.user) {
+        if (data.session) {
+          const { error: profileError } = await smxDB
+            .from("profiles")
+            .upsert({
+              id: data.user.id,
+              username,
+              minecraft_username: "",
+              avatar_url: ""
+            }, { onConflict: "id" });
+
+          if (profileError) {
+            console.error(profileError);
+            toast("Hesap açıldı; profil kaydı tamamlanamadı.");
+          } else {
+            toast("SYRANO hesabın oluşturuldu!");
+          }
+        } else {
+          toast("Kayıt oluşturuldu. E-posta doğrulaması gerekiyorsa gelen kutunu kontrol et.");
+        }
+      }
+    } else {
+      const { error } = await smxDB.auth.signInWithPassword({
+        email,
+        password
+      });
+      if (error) throw error;
+      toast("Giriş başarılı!");
+    }
+
+    closeModals();
+    await loadSession();
+  } catch (error) {
+    toast(error.message || "Bir hata oluştu.");
+  } finally {
+    submit.disabled = false;
+    submit.textContent = authMode === "register" ? "HESAP OLUŞTUR" : "GİRİŞ YAP";
+  }
+});
+
+/* ==============================
+   DISCORD GİRİŞİ
+   Supabase > Authentication > Providers
+   Discord sağlayıcısı etkin olmalı.
+   ============================== */
+
+async function discordLogin() {
+  if (!smxDB) {
+    toast("Supabase bağlantısı kurulamadı.");
+    return;
+  }
+
+  const { error } = await smxDB.auth.signInWithOAuth({
+    provider: "discord",
+    options: {
+      redirectTo: window.location.origin + window.location.pathname
+    }
+  });
+
+  if (error) toast(error.message);
+}
+
+/* Mevcut SYRANO hesabına Discord kimliğini bağlar.
+   Bu işlem Discord ile yeni bir site hesabı açmak yerine,
+   oturumu açık olan hesabın kimliğini ilişkilendirir. */
+async function linkDiscordAccount() {
+  if (!smxDB || !currentUser) {
+    toast("Önce SYRANO hesabına giriş yapmalısın.");
+    return;
+  }
+
+  const button = document.getElementById("discordLinkBtn");
+  const status = document.getElementById("discordLinkStatus");
+  const alreadyLinked = (currentUser.identities || []).some(
+    identity => identity.provider === "discord"
+  );
+
+  if (alreadyLinked) {
+    toast("Discord hesabın zaten bağlı.");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "DISCORD'A YÖNLENDİRİLİYORSUN...";
+
+  try {
+    const { error } = await smxDB.auth.linkIdentity({
+      provider: "discord",
+      options: {
+        redirectTo: window.location.origin + window.location.pathname
+      }
+    });
+
+    if (error) throw error;
+  } catch (error) {
+    console.error("Discord hesap bağlama hatası:", error);
+    toast(error.message || "Discord hesabı bağlanamadı.");
+    button.disabled = false;
+    button.textContent = "DISCORD HESABINI BAĞLA";
+    if (status) status.textContent = "Discord hesabı henüz bağlanmadı.";
+  }
+}
+
+function updateDiscordLinkStatus() {
+  const status = document.getElementById("discordLinkStatus");
+  const button = document.getElementById("discordLinkBtn");
+  const mainStatus = document.getElementById("discordMainStatus");
+  const mainButton = document.getElementById("discordMainLinkBtn");
+  if (!status || !button) return;
+
+  const linked = !!currentUser && (currentUser.identities || []).some(
+    identity => identity.provider === "discord"
+  );
+
+  status.textContent = linked
+    ? "Discord hesabın SYRANO hesabına bağlı."
+    : "Satın alımlarda Discord rolü verilebilmesi için hesabını bağla.";
+
+  button.textContent = linked ? "DISCORD HESABI BAĞLANDI" : "DISCORD HESABINI BAĞLA";
+  button.disabled = linked;
+  if (mainStatus) mainStatus.textContent = linked
+    ? "✓ Discord hesabın bağlı. VIP, ELITE, LEGEND ve SPONSOR işlemlerine hazırsın."
+    : (currentUser ? "Henüz bağlanmadı. Satın alma veya sponsor başvurusundan önce bağla." : "Discord bağlamak için önce SYRANO hesabına giriş yap.");
+  if (mainButton) {
+    mainButton.textContent = linked ? "✓ DISCORD HESABI BAĞLANDI" : "◈ DISCORD HESABINI BAĞLA";
+    mainButton.disabled = linked || !currentUser;
+  }
+}
+
+/* ==============================
+   OTURUM VE PROFİL
+   ============================== */
+
+async function loadSession() {
+  if (!smxDB) return;
+
+  const { data, error } = await smxDB.auth.getSession();
+
+  if (error) {
+    console.error(error);
+    return;
+  }
+
+  currentUser = data.session?.user || null;
+
+  if (currentUser) {
+    await loadMyProfile();
+  } else {
+    currentProfile = null;
+    renderLoggedOut();
+  }
+}
+
+async function loadMyProfile() {
+  if (!currentUser || !smxDB) return;
+
+  const { data, error } = await smxDB
+    .from("profiles")
+    .select("id, username, minecraft_username, avatar_url")
+    .eq("id", currentUser.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Profil yükleme hatası:", error);
+    toast("Profil bilgileri yüklenemedi.");
+  }
+
+  currentProfile = data || null;
+
+  if (!currentProfile) {
+    currentProfile = {
+      id: currentUser.id,
+      username: currentUser.email?.split("@")[0] || "Oyuncu",
+      minecraft_username: "",
+      avatar_url: ""
+    };
+
+    const { error: insertError } = await smxDB
+      .from("profiles")
+      .upsert(currentProfile, { onConflict: "id" });
+
+    if (insertError) console.error(insertError);
+  }
+
+  renderLoggedIn();
+}
+
+function renderLoggedIn() {
+  const name = currentProfile?.username || "Oyuncu";
+  const minecraft = currentProfile?.minecraft_username || "Minecraft adı eklenmedi";
+  const avatar = currentProfile?.avatar_url ||
+    "https://placehold.co/120x120/101a35/42d9ff?text=SYRANO";
+
+  document.getElementById("myName").textContent = name;
+  document.getElementById("myMinecraft").textContent = minecraft;
+  document.getElementById("myAvatar").src = avatar;
+
+  document.getElementById("loginNav").style.display = "none";
+  document.getElementById("registerNav").textContent = name;
+  document.getElementById("registerNav").onclick = openProfile;
+  document.getElementById("profileLoginBtn").style.display = "none";
+  document.getElementById("editProfileBtn").style.display = "inline-flex";
+  document.getElementById("logoutBtn").style.display = "inline-flex";
+  updateFounderPanelVisibility();
+  updateDiscordLinkStatus();
+  loadRankMembers();
+}
+
+function renderLoggedOut() {
+  document.getElementById("myName").textContent = "Henüz giriş yapmadın";
+  document.getElementById("myMinecraft").textContent =
+    "Giriş yaparak SYRANO profilini düzenleyebilirsin.";
+  document.getElementById("myAvatar").src =
+    "https://placehold.co/120x120/101a35/42d9ff?text=SYRANO";
+
+  document.getElementById("loginNav").style.display = "inline-flex";
+  document.getElementById("registerNav").textContent = "KAYIT OL";
+  document.getElementById("registerNav").onclick = () => openAuth("register");
+  document.getElementById("profileLoginBtn").style.display = "inline-flex";
+  document.getElementById("editProfileBtn").style.display = "none";
+  document.getElementById("logoutBtn").style.display = "none";
+  updateFounderPanelVisibility();
+}
+
+/* ==============================
+   PROFİL KAYDETME
+   ============================== */
+
+document.getElementById("profileForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  if (!currentUser || !smxDB) {
+    toast("Önce giriş yapmalısın.");
+    return;
+  }
+
+  const username = document.getElementById("profileUsername").value.trim();
+  const minecraft = document.getElementById("profileMinecraft").value.trim();
+  const avatar = document.getElementById("profileAvatar").value.trim();
+
+  if (username.length < 3 || username.length > 20) {
+    toast("Oyuncu adı 3-20 karakter olmalı.");
+    return;
+  }
+
+  const saveButton = e.target.querySelector("button[type=submit]");
+  saveButton.disabled = true;
+  saveButton.textContent = "KAYDEDİLİYOR...";
+
+  try {
+    const { error } = await smxDB
+      .from("profiles")
+      .upsert({
+        id: currentUser.id,
+        username,
+        minecraft_username: minecraft,
+        avatar_url: avatar
+      }, { onConflict: "id" });
+
+    if (error) throw error;
+
+    currentProfile = {
+      ...(currentProfile || {}),
+      id: currentUser.id,
+      username,
+      minecraft_username: minecraft,
+      avatar_url: avatar
+    };
+    renderLoggedIn();
+    closeModals();
+    toast("Profilin güncellendi!");
+    await loadPlayers();
+  } catch (error) {
+    toast(error.message || "Profil kaydedilemedi.");
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = "KAYDET";
+  }
+});
+
+/* ==============================
+   MARKET RÜTBE SAHİPLERİ + KURUCU PANELİ
+   ============================== */
+function isSMXFounder() {
+  return !!currentUser && SMX_FOUNDER_USER_ID !== "BURAYA_SUPABASE_USER_ID" && currentUser.id === SMX_FOUNDER_USER_ID;
+}
+
+function updateFounderPanelVisibility() {
+  const panel = document.getElementById("founderPanel");
+  if (panel) panel.style.display = isSMXFounder() ? "block" : "none";
+}
+
+async function loadRankMembers() {
+  const publicList = document.getElementById("rankOwnersList");
+  const adminList = document.getElementById("founderRankList");
+  if (!smxDB) {
+    publicList.innerHTML = '<p class="muted">Rütbe listesi şu anda yüklenemiyor.</p>';
+    return;
+  }
+  const { data, error } = await smxDB.from("rank_members").select("id, username, rank, created_at").order("created_at", { ascending: false });
+  if (error) {
+    console.error("Rütbe listesi hatası:", error);
+    publicList.innerHTML = '<p class="muted">Rütbeler yüklenemedi. Supabase rank_members izinlerini kontrol et.</p>';
+    if (adminList) adminList.innerHTML = '<p class="muted">Yönetim listesi yüklenemedi.</p>';
+    return;
+  }
+  publicList.innerHTML = "";
+  if (!data.length) publicList.innerHTML = '<p class="muted">Henüz onaylanmış rütbe sahibi yok.</p>';
+  data.forEach(item => {
+    const row = document.createElement("div"); row.className = "rank-owner";
+    const name = document.createElement("strong"); name.textContent = item.username;
+    const badge = document.createElement("span"); badge.className = "rank-pill"; badge.textContent = item.rank;
+    row.append(name, badge); publicList.appendChild(row);
+  });
+  if (adminList) {
+    adminList.innerHTML = "";
+    if (!data.length) adminList.innerHTML = '<p class="muted">Henüz yönetilecek rütbe yok.</p>';
+    data.forEach(item => {
+      const row = document.createElement("div"); row.className = "founder-row";
+      const label = document.createElement("span"); label.textContent = `${item.username} — ${item.rank}`;
+      const del = document.createElement("button"); del.type = "button"; del.textContent = "SİL";
+      del.addEventListener("click", () => deleteRankMember(item.id, item.username));
+      row.append(label, del); adminList.appendChild(row);
+    });
+  }
+}
+
+async function deleteRankMember(id, username) {
+  if (!isSMXFounder()) return toast("Bu işlem için kurucu yetkisi gerekli.");
+  if (!confirm(`${username} adlı oyuncunun rütbesini kaldırmak istiyor musun?`)) return;
+  const { error } = await smxDB.from("rank_members").delete().eq("id", id);
+  if (error) return toast("Silinemedi: " + error.message);
+  toast("Rütbe kaydı silindi.");
+  await loadRankMembers();
+}
+
+document.getElementById("rankMemberForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!isSMXFounder()) return toast("Bu işlem için kurucu yetkisi gerekli.");
+  const username = document.getElementById("rankMemberUsername").value.trim();
+  const rank = document.getElementById("rankMemberRank").value;
+  if (username.length < 2) return toast("Oyuncu adı en az 2 karakter olmalı.");
+  const button = event.target.querySelector("button[type=submit]");
+  button.disabled = true; button.textContent = "EKLENİYOR...";
+  const { error } = await smxDB.from("rank_members").insert({ username, rank });
+  button.disabled = false; button.textContent = "RÜTBE EKLE";
+  if (error) return toast("Eklenemedi: " + error.message);
+  event.target.reset();
+  toast("Rütbe sahibi eklendi!");
+  await loadRankMembers();
+});
+
+/* ==============================
+   ÇIKIŞ
+   ============================== */
+
+async function logout() {
+  if (!smxDB) return;
+
+  const { error } = await smxDB.auth.signOut();
+
+  if (error) {
+    toast(error.message);
+    return;
+  }
+
+  currentUser = null;
+  currentProfile = null;
+  renderLoggedOut();
+  toast("Hesabından çıkış yaptın.");
+}
+
+/* ==============================
+   OYUNCU LİSTESİ
+   ============================== */
+
+async function loadPlayers() {
+  const list = document.getElementById("playerList");
+  const count = document.getElementById("playerCount");
+
+  if (!smxDB) {
+    list.innerHTML = '<p class="muted">Oyuncu listesi için Supabase bağlantısı gerekli.</p>';
+    count.textContent = "Bağlantı yok";
+    return;
+  }
+
+  const { data, error } = await smxDB
+    .from("profiles")
+    .select("username, minecraft_username, avatar_url")
+    .limit(50);
+
+  if (error) {
+    console.error(error);
+    list.innerHTML = '<p class="muted">Oyuncular yüklenemedi. Supabase profiles tablosunu kontrol et.</p>';
+    count.textContent = "Yüklenemedi";
+    return;
+  }
+
+  count.textContent = `${data.length} profil`;
+
+  if (!data.length) {
+    list.innerHTML = '<p class="muted">Henüz profil oluşturulmamış. İlk profil seninki olabilir!</p>';
+    return;
+  }
+
+  list.innerHTML = "";
+
+  data.forEach(player => {
+    const row = document.createElement("div");
+    row.className = "player";
+
+    const avatar = document.createElement("img");
+    avatar.className = "avatar";
+    avatar.alt = "";
+    avatar.src = player.avatar_url ||
+      "https://placehold.co/80x80/101a35/42d9ff?text=SYRANO";
+    avatar.onerror = () => {
+      avatar.src = "https://placehold.co/80x80/101a35/42d9ff?text=SYRANO";
+    };
+
+    const info = document.createElement("div");
+    info.className = "player-info";
+
+    const username = document.createElement("strong");
+    username.textContent = player.username || "Oyuncu";
+
+    const minecraft = document.createElement("span");
+    minecraft.textContent = player.minecraft_username || "Minecraft adı eklenmedi";
+
+    info.append(username, minecraft);
+
+    row.append(avatar, info);
+    list.appendChild(row);
+  });
+}
+
+/* OYUNCU ARAMA */
+const playerSearchInput = document.getElementById("playerSearch");
+if (playerSearchInput) {
+  playerSearchInput.addEventListener("input", () => {
+    const query = playerSearchInput.value.trim().toLocaleLowerCase("tr-TR");
+    document.querySelectorAll("#playerList .player").forEach(card => {
+      const content = card.textContent.toLocaleLowerCase("tr-TR");
+      card.style.display = content.includes(query) ? "" : "none";
+    });
+  });
+}
+
+/* ==============================
+   BAŞLAT
+   ============================== */
+
+(async function initSMX() {
+  if (!smxDB) {
+    renderLoggedOut();
+    return;
+  }
+
+  await loadSession();
+  await loadPlayers();
+  await loadRankMembers();
+  updateFounderPanelVisibility();
+
+  smxDB.auth.onAuthStateChange(async (_event, session) => {
+    currentUser = session?.user || null;
+
+    if (currentUser) {
+      await loadMyProfile();
+    } else {
+      currentProfile = null;
+      renderLoggedOut();
+      updateFounderPanelVisibility();
+    }
+  });
+})();
+</script>
+
+
+
+<style id="syrano-pink-black-final-pass">
+/* Son renk temizliği: önceki mavi/turkuaz katmanları tamamen pembe-siyaha çevir */
+:root{--bg:#080509!important;--panel:#130b13!important;--panel2:#1b0d19!important;--blue:#ff2d8d!important;--pink:#ff2d8d!important;--cyan:#ff75b5!important;--electric:#ffc0dc!important;--line:rgba(255,90,165,.22)!important;--text:#fff5fa!important;--muted:#b9a2af!important}
+.mode-card,.vote-panel,.leaderboard-preview,.creator-card,.creator-panel,.vote-side,.player-search-wrap,.mode-art,.cross-art,.community-art{background-color:#130b13!important;border-color:rgba(255,75,155,.28)!important}
+.mode-card{background:linear-gradient(150deg,#1d0d19,#0b070c)!important}
+.mode-icon,.leaderboard-symbol,.creator-mark{background:rgba(255,45,141,.13)!important;border-color:rgba(255,117,181,.3)!important;color:#ff9bc7!important}
+.mode-status,.mode-kicker,.mode-link,.vote-side label,.vote-note,.leaderboard-symbol,.creator-mark{color:#ff8fbe!important}
+.mode-art,.survival-art{background:linear-gradient(180deg,#351329 0%,#521b3c 62%,#1c0d18 100%)!important}
+.pixel-sun{background:#ffb0d1!important;box-shadow:0 0 35px rgba(255,77,157,.5)!important}
+.pixel-mountain{background:#40142e!important}
+.pixel-ground{background:repeating-linear-gradient(90deg,#351329 0 25px,#572044 25px 50px)!important;border-top-color:#a52c68!important}
+.cross-art{background:radial-gradient(circle at 50% 50%,rgba(255,77,157,.18),transparent 50%),linear-gradient(135deg,#2a1022,#100911)!important}
+.cross-cube{border-color:rgba(255,117,181,.55)!important;background:linear-gradient(145deg,rgba(255,77,157,.24),rgba(124,18,69,.2))!important;color:#ffd5e7!important;box-shadow:0 0 40px rgba(255,45,141,.2)!important}
+.community-art{background:radial-gradient(circle at 50% 50%,rgba(255,77,157,.2),transparent 52%),linear-gradient(135deg,#321329,#160b15)!important}
+.community-star{color:#ffe5f0!important;text-shadow:0 0 25px #ff4d9d!important}
+.vote-panel{background:linear-gradient(115deg,#210e1c,#0d080e)!important}
+.vote-copy p,.mode-content p,.leaderboard-preview p,.creator-copy p,.vote-side small{color:#b9a2af!important}
+.vote-note{background:rgba(255,45,141,.08)!important;border-color:rgba(255,117,181,.25)!important}
+.vote-pulse{background:#ff4d9d!important;box-shadow:0 0 12px #ff4d9d!important}
+.vote-side input,.player-search-wrap input{background:#100811!important;color:#fff5fa!important;border-color:rgba(255,117,181,.25)!important}
+.vote-side input:focus,.player-search-wrap input:focus{border-color:#ff4d9d!important;box-shadow:0 0 0 3px rgba(255,77,157,.1)!important}
+.player-search-wrap{background:rgba(16,8,17,.9)!important;color:#ff8fbe!important}
+.creator-mark{background:rgba(255,45,141,.12)!important;border-color:rgba(255,117,181,.25)!important}
+/* Mavi/turkuaz metin ve ikon kalıntıları */
+[style*="#59e5c4"],[style*="#5c9dff"],[style*="#7eabff"],[style*="#397fe8"],[style*="89,229,196"],[style*="92,157,255"]{color:#ff8fbe!important;border-color:rgba(255,117,181,.3)!important}
+svg{accent-color:#ff4d9d}
+button,.btn,.hero-primary,.rank .btn{border-color:rgba(255,117,181,.3)!important}
+::selection{background:#ff4d9d!important;color:#fff!important}
+</style>
+
+
+<style id="syrano-new-interface">
+:root{
+ --bg:#08070c;--panel:#15111b;--panel2:#1d1424;--blue:#b35cff;--pink:#ff4f9a;
+ --cyan:#ff9cc8;--electric:#f8d7eb;--text:#fff8fc;--muted:#b7a9bb;
+ --line:rgba(255,126,185,.16);--radius:18px;
+}
+html{scroll-padding-top:94px}
+body{background:#09070d;color:#fff8fc}
+body:before{background:radial-gradient(ellipse at 15% 20%,#56205b 0,transparent 36%),radial-gradient(ellipse at 90% 35%,#45152f 0,transparent 32%);filter:blur(90px);opacity:.55}
+body:after{background:linear-gradient(180deg,rgba(8,7,12,.22),#09070d 88%)}
+.container{width:min(1240px,91%)}
+header{position:sticky;top:0;background:rgba(10,7,14,.91);border-bottom:1px solid rgba(255,119,179,.17);backdrop-filter:blur(24px)}
+.nav{height:82px}
+.brand{font-size:20px;letter-spacing:1.8px}
+.brand-icon{width:43px;height:43px;border-radius:13px;background:linear-gradient(140deg,#ff4f9a,#8e45db);box-shadow:0 8px 30px #ff4f9a40}
+.navlinks{gap:5px}
+.navlinks a{font-size:10px;letter-spacing:1.1px;padding:11px 10px;border-radius:8px;color:#d0c2d2}
+.navlinks a:hover{background:#ff4f9a14;color:#fff}
+.nav-actions{gap:13px}
+.btn{border-radius:9px;background:linear-gradient(110deg,#ff4f9a,#a34ee4);box-shadow:0 8px 25px #c7357c25;font-size:10px;letter-spacing:.7px}
+.btn.secondary{background:#ffffff08;border:1px solid #ff91c333;color:#fbeaf4}
+.hero{padding:85px 0 76px;min-height:650px;overflow:hidden}
+.hero-grid{grid-template-columns:1.08fr .92fr;gap:65px}
+.hero-copy{position:relative;z-index:2}
+.eyebrow{border-radius:6px;border-color:#ff79b544;background:#ff4f9a0d;color:#ff9ac6;font-size:9px;letter-spacing:2.2px}
+.dot{background:#ff5c9f;box-shadow:0 0 13px #ff5c9f}
+.hero-kicker{font-size:10px;letter-spacing:5px;color:#e0a8c7;font-weight:900}
+.hero h1{font-size:clamp(55px,7vw,94px);line-height:.91;letter-spacing:-6px;margin:24px 0}
+.gradient-text{background:linear-gradient(100deg,#ffb6d7,#ff4f9a 48%,#bd82ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:14px;color:#c1b2c5;max-width:510px}
+.hero-buttons .btn{padding:15px 20px}
+.hero-proof{margin-top:34px}
+.proof-avatars i{background:linear-gradient(135deg,#ff4f9a,#8d4bdd);border-color:#100b14}
+.hero-visual{min-height:455px}
+.world-window{border:1px solid #ff9cc833;border-radius:17px;background:#120d19;box-shadow:0 30px 100px #0009,0 0 70px #ff4f9a12;transform:rotate(2deg)}
+.window-top,.window-bottom{background:#17101e;border-color:#ff9cc81c}
+.window-top span,.window-bottom strong{color:#f5d9e9}
+.window-top b,.tiny-label{color:#ff91c2}
+.voxel-scene{height:340px;background:linear-gradient(180deg,#21112f,#4a1b42 55%,#1b1227)}
+.scene-sun{background:#ffc0dc;box-shadow:0 0 60px #ff72b5}
+.mountain-back{border-bottom-color:#55204f}.mountain-front{border-bottom-color:#351638}
+.scene-ground{background:#26142c}.scene-water{background:#aa4d8870}
+.voxel-tower{background:repeating-linear-gradient(0deg,#71345f 0 27px,#9d4778 27px 30px)}
+.voxel-tower:before{background:#ffb6d7;box-shadow:0 0 20px #ff5b9f}
+.floating-chip{background:#17101f;border:1px solid #ff9cc844;color:#ffeaf4;box-shadow:0 15px 40px #0008}
+.chip-pulse{background:#ff5b9f;box-shadow:0 0 12px #ff5b9f}
+.visual-ring{border-color:#ff77b51c}
+.quick-stats{padding:0 0 44px}
+.quick-stats-grid{padding:21px 24px;border:1px solid #ff9cc822;border-radius:14px;background:linear-gradient(110deg,#1b1222,#100c15);grid-template-columns:repeat(4,1fr)}
+.quick-stats-grid>div{border-right:1px solid #ffffff12}
+.quick-icon,.feature-icon{background:#ff4f9a13;border:1px solid #ff9cc82b;color:#ff9ac7}
+section{padding:82px 0}
+.section-head{margin-bottom:36px}
+.section-head .tag,.tag{color:#ff91c2;font-size:9px;letter-spacing:3px}
+.section-head h2{font-size:clamp(31px,4vw,48px);letter-spacing:-1.5px}
+.section-head p{color:#b9aabb}
+.glass,.mode-card,.rank,.notice,.players-panel,.leaderboard-preview,.profile-box,.connect-panel,.vote-panel{
+ background:linear-gradient(145deg,rgba(28,19,34,.97),rgba(14,10,18,.97));
+ border:1px solid #ff9cc822;border-radius:17px;box-shadow:0 20px 65px #0004;
+}
+.connect-panel{padding:30px;gap:25px}
+.connect-address{background:#0d0912;border:1px solid #ff9cc822;border-radius:11px}
+.connect-label{color:#ff9ac6}
+.copy-ip-btn{color:#ff9ac6}
+.mode-grid{gap:19px}
+.mode-card{overflow:hidden}
+.mode-topline{padding:17px 19px 0}
+.mode-art{height:190px;margin:0 17px;border-radius:11px;overflow:hidden}
+.survival-art{background:linear-gradient(145deg,#4b1d46,#1b1028)}
+.pixel-sun{background:#ffb4d6;box-shadow:0 0 35px #ff4f9a}
+.pixel-mountain{border-bottom-color:#43193f}
+.pixel-ground{background:repeating-linear-gradient(90deg,#2d1533 0 25px,#492044 25px 50px);border-top-color:#8c3c70}
+.cross-art,.community-art{background:radial-gradient(circle,#6b285b,#1b1028 70%)}
+.cross-cube{color:#ffd6e9;border-color:#ff8fbd}
+.mode-content{padding:20px}
+.mode-kicker,.mode-status,.mode-link{color:#ff9ac6}
+.mode-content p{color:#bcaec0}
+.feature{padding:25px;min-height:190px}
+.feature:hover,.mode-card:hover,.rank:hover{transform:translateY(-6px);border-color:#ff83b94d}
+.feature h3{font-size:16px}
+.feature p{color:#bcaec0}
+.world{padding:25px;gap:35px}
+.world-art{background:radial-gradient(circle at 50% 40%,#71345d,#28142f 62%,#130d1a);border:1px solid #ff9cc822}
+.world-art:before{background:#ff4f9a38}.world-art:after{background:#a34ee438}
+.world-symbol{color:#ffd1e6;text-shadow:0 0 40px #ff4f9a}
+.world-points div{background:#ffffff08;border-color:#ff9cc822}
+.rank{padding:27px}
+.rank.featured{border-color:#ff4f9a66;box-shadow:0 0 45px #ff4f9a12}
+.rank-top,.rank .price{color:#ff9ac6}
+.rank li:before{color:#ff83b9}
+.player,.notice{background:#ffffff06;border-color:#ff9cc81a}
+.player-badge{color:#ff9ac6}
+.leaderboard-preview{padding:30px}
+.profile-box{padding:30px}
+.profile-avatar{border:2px solid #ff83b966}
+footer{background:#08060c;border-top:1px solid #ff9cc822;color:#aa9bad}
+.modal{background:#050308dc}
+.modal-card{background:linear-gradient(145deg,#28152e,#100b16);border:1px solid #ff9cc844}
+.field input{background:#0d0912;border-color:#ff9cc82b}
+.field input:focus{border-color:#ff79b5}
+#toast{background:#24142b;border-color:#ff9cc855}
+#intro{background:radial-gradient(ellipse at center,#421b42,#0b0710 65%)}
+.intro-logo{background:linear-gradient(100deg,#fff,#ff6eae 55%,#bd82ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Dedicated sponsor destination */
+.sponsor-section{position:relative;overflow:hidden;background:linear-gradient(180deg,transparent,#160d19 45%,transparent)}
+.sponsor-heading{text-align:center;max-width:760px;margin:0 auto 38px}
+.sponsor-eyebrow{font-size:9px;letter-spacing:3px;font-weight:900;color:#ff9bc8}
+.sponsor-heading h2{font-size:clamp(30px,4vw,48px);line-height:1.1;letter-spacing:-1.5px;margin:14px 0}
+.sponsor-heading h2 span{background:linear-gradient(100deg,#ffb7d8,#ff4f9a,#bd82ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sponsor-heading p{font-size:13px;line-height:1.8;color:#bbaabd}
+.sponsor-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;max-width:1050px;margin:auto}
+.sponsor-main-card{padding:32px;border:1px solid #ff7fb744;border-radius:19px;background:radial-gradient(ellipse at 90% 0%,#71305244,transparent 40%),linear-gradient(145deg,#26152c,#100b15);box-shadow:0 25px 70px #0006}
+.sponsor-main-top{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:9px;font-weight:900;letter-spacing:1.8px;color:#ff9ac7}
+.sponsor-open{border:1px solid #ff9ac744;padding:7px 9px;border-radius:5px;color:#ffc6df}
+.sponsor-emblem{width:76px;height:76px;margin:29px 0 20px;display:grid;place-items:center;position:relative;border-radius:22px;background:linear-gradient(145deg,#ff4f9a,#873bd0);font-size:43px;font-weight:950;box-shadow:0 12px 35px #ff4f9a3b}
+.sponsor-emblem span{position:absolute;right:9px;top:5px;font-size:16px}
+.sponsor-main-card h3{font-size:29px;letter-spacing:1px}
+.sponsor-main-card>p{max-width:600px;color:#c1b1c5;font-size:13px;line-height:1.85;margin:12px 0 20px}
+.sponsor-main-card ul{list-style:none;display:grid;gap:12px;margin-bottom:26px;color:#e4d7e5;font-size:12px}
+.sponsor-main-card li:before{content:"✦";color:#ff8cbd;margin-right:10px}
+.sponsor-apply{display:flex;justify-content:space-between;align-items:center;padding:15px 17px;border-radius:9px;background:linear-gradient(100deg,#ed438e,#9947d9);font-size:10px;font-weight:900;letter-spacing:.8px}
+.sponsor-side{display:grid;gap:12px;align-content:start}
+.sponsor-side-card{display:flex;align-items:center;gap:15px;padding:19px;border:1px solid #ff9cc822;border-radius:13px;background:#17101e}
+.sponsor-side-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:11px;background:#ff4f9a18;color:#ff9ac6;font-size:12px;font-weight:900}
+.sponsor-side-card b{font-size:11px;letter-spacing:1px}
+.sponsor-side-card p{font-size:11px;color:#bbaabd;line-height:1.6;margin-top:4px}
+.sponsor-note{padding:16px;border-left:2px solid #ff6ba9;background:#ff4f9a0b;color:#bbaabd;font-size:10px;line-height:1.8}
+@media(max-width:900px){
+ .navlinks{gap:9px}.navlinks a{font-size:10px}
+ .hero-grid{grid-template-columns:1fr 1fr;gap:28px}
+ .hero h1{font-size:clamp(48px,7vw,70px)}
+ .sponsor-layout{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ header{position:sticky}
+ .nav{height:70px}
+ .navlinks{display:none;position:absolute;top:70px;left:0;right:0;background:#100b16;padding:18px;flex-direction:column;border-bottom:1px solid #ff9cc822}
+ .navlinks.open{display:flex}
+ .navlinks a{width:100%;padding:12px}
+ .hero{padding:60px 0 48px;min-height:0}
+ .hero-grid{grid-template-columns:1fr;gap:25px}
+ .hero-copy{text-align:center}
+ .hero-copy>p{margin:auto}
+ .hero-buttons,.hero-proof{justify-content:center}
+ .hero h1{font-size:clamp(49px,13vw,72px);letter-spacing:-3px}
+ .hero-visual{min-height:370px}
+ .world-window{transform:none}
+ .voxel-scene{height:260px}
+ .quick-stats-grid{grid-template-columns:1fr 1fr}
+ .quick-stats-grid>div{border-right:0;border-bottom:1px solid #ffffff12;padding:13px 7px}
+ .features,.market-grid,.mode-grid,.notice-grid{grid-template-columns:1fr}
+ .world{grid-template-columns:1fr;padding:15px}
+ .sponsor-main-card{padding:23px}
+ .sponsor-main-card h3{font-size:24px}
+ section{padding:62px 0}
+}
+</style>
+
+</body>
+</html>
