@@ -2066,6 +2066,26 @@ async function loadSession() {
   }
 }
 
+async function syncDiscordRole() {
+  if (!currentUser || !smxDB) return;
+
+  const discordLinked = (currentUser.identities || [])
+    .some(identity => identity.provider === "discord");
+
+  if (!discordLinked) return;
+
+  const { data, error } = await smxDB.functions.invoke(
+    "sync-discord-role"
+  );
+
+  if (error) {
+    console.error("Discord rol senkronizasyon hatası:", error);
+    return;
+  }
+
+  console.log("Discord rolü senkronize edildi:", data);
+}
+
 async function loadMyProfile() {
   if (!currentUser || !smxDB) return;
 
