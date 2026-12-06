@@ -2448,14 +2448,23 @@ async function loadPlayers() {
     const username = document.createElement("strong");
     username.textContent = player.username || "Oyuncu";
 
-    const role = roleMap.get(player.id);
+   const isFounder = player.id === "82056a98-40fa-49b1-a005-16e142d390ed";
 
-    if (role?.role_badge) {
-      const badge = document.createElement("span");
-      badge.className = "discord-role-badge";
-      badge.textContent = role.role_badge;
-      username.append(" ", badge);
-    }
+if (isFounder) {
+  const badge = document.createElement("span");
+  badge.className = "founder-badge";
+  badge.textContent = "✓ KURUCU";
+  username.append(" ", badge);
+} else {
+  const role = roleMap.get(player.id);
+
+  if (role?.role_badge) {
+    const badge = document.createElement("span");
+    badge.className = "discord-role-badge";
+    badge.textContent = role.role_badge;
+    username.append(" ", badge);
+  }
+}
 
     const minecraft = document.createElement("span");
     minecraft.textContent =
