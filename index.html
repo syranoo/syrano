@@ -2160,7 +2160,16 @@ function renderLoggedIn() {
   const avatar = currentProfile?.avatar_url ||
     "https://placehold.co/120x120/101a35/42d9ff?text=SYRANO";
 
-  document.getElementById("myName").textContent = name;
+ const nameElement = document.getElementById("myName");
+const badge = document.getElementById("myDiscordRoleBadge");
+
+nameElement.firstChild.textContent = name;
+
+if (badge) {
+  const isFounder = currentUser?.id === "82056a98-40fa-49b1-a005-16e142d390ed";
+  badge.textContent = isFounder ? "✓ KURUCU" : "";
+  badge.style.display = isFounder ? "inline-block" : "none";
+}
   document.getElementById("myMinecraft").textContent = minecraft;
   document.getElementById("myAvatar").src = avatar;
 
