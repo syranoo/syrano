@@ -2042,6 +2042,7 @@ function updateDiscordLinkStatus() {
   }
 }
 
+
 /* ==============================
    OTURUM VE PROFİL
    ============================== */
@@ -2118,6 +2119,7 @@ async function loadMyProfile() {
   }
 
   renderLoggedIn();
+  await syncDiscordRole();
 }
 
 function renderLoggedIn() {
@@ -2136,6 +2138,7 @@ function renderLoggedIn() {
   document.getElementById("profileLoginBtn").style.display = "none";
   document.getElementById("editProfileBtn").style.display = "inline-flex";
   document.getElementById("logoutBtn").style.display = "inline-flex";
+
   updateFounderPanelVisibility();
   updateDiscordLinkStatus();
   loadRankMembers();
@@ -2154,8 +2157,10 @@ function renderLoggedOut() {
   document.getElementById("profileLoginBtn").style.display = "inline-flex";
   document.getElementById("editProfileBtn").style.display = "none";
   document.getElementById("logoutBtn").style.display = "none";
+
   updateFounderPanelVisibility();
 }
+
 
 /* ==============================
    PROFİL KAYDETME
