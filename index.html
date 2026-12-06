@@ -2160,8 +2160,35 @@ function renderLoggedIn() {
   loadRankMembers();
 }
 
+async function loadMyDiscordBadge() {
+  const badge = document.getElementById("myDiscordRoleBadge");
+
+  if (!badge || !currentUser || !smxDB) return;
+
+  const { data, error } = await smxDB
+    .from("discord_role_cache")
+    .select("role_badge")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Profil Discord rozeti yüklenemedi:", error);
+    return;
+  }
+
+  badge.textContent = data?.role_badge || "";
+  badge.style.display = data?.role_badge ? "inline-block" : "none";
+}
+
 function renderLoggedOut() {
   document.getElementById("myName").textContent = "Henüz giriş yapmadın";
+
+  const badge = document.getElementById("myDiscordRoleBadge");
+  if (badge) {
+    badge.textContent = "";
+    badge.style.display = "none";
+  }
+
   document.getElementById("myMinecraft").textContent =
     "Giriş yaparak SYRANO profilini düzenleyebilirsin.";
   document.getElementById("myAvatar").src =
@@ -2176,7 +2203,6 @@ function renderLoggedOut() {
 
   updateFounderPanelVisibility();
 }
-
 
 /* ==============================
    PROFİL KAYDETME
