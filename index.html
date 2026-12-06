@@ -2326,12 +2326,12 @@ async function loadPlayers() {
 
   const { data, error } = await smxDB
     .from("profiles")
-    .select("username, minecraft_username, avatar_url")
+    .select("id, username, minecraft_username, avatar_url")
     .limit(50);
 
   if (error) {
     console.error(error);
-    list.innerHTML = '<p class="muted">Oyuncular yüklenemedi. Supabase profiles tablosunu kontrol et.</p>';
+    list.innerHTML = '<p class="muted">Oyuncular yüklenemedi.</p>';
     count.textContent = "Yüklenemedi";
     return;
   }
@@ -2339,9 +2339,25 @@ async function loadPlayers() {
   count.textContent = `${data.length} profil`;
 
   if (!data.length) {
-    list.innerHTML = '<p class="muted">Henüz profil oluşturulmamış. İlk profil seninki olabilir!</p>';
+    list.innerHTML = '<p class="muted">Henüz profil oluşturulmamış.</p>';
     return;
   }
+
+  // Discord rol bilgilerini getir.
+  const userIds = data.map(player => player.id);
+
+  const { data: roleData, error: roleError } = await smxDB
+    .from("discord_role_cache")
+    .select("user_id, role_name, role_badge")
+    .in("user_id", userIds);
+
+  if (roleError) {
+    console.error("Discord rol listesi alınamadı:", roleError);
+  }
+
+  const roleMap = new Map(
+    (roleData || []).map(role => [role.user_id, role])
+  );
 
   list.innerHTML = "";
 
@@ -2354,6 +2370,7 @@ async function loadPlayers() {
     avatar.alt = "";
     avatar.src = player.avatar_url ||
       "https://placehold.co/80x80/101a35/42d9ff?text=SYRANO";
+
     avatar.onerror = () => {
       avatar.src = "https://placehold.co/80x80/101a35/42d9ff?text=SYRANO";
     };
@@ -2364,11 +2381,20 @@ async function loadPlayers() {
     const username = document.createElement("strong");
     username.textContent = player.username || "Oyuncu";
 
+    const role = roleMap.get(player.id);
+
+    if (role?.role_badge) {
+      const badge = document.createElement("span");
+      badge.className = "discord-role-badge";
+      badge.textContent = role.role_badge;
+      username.append(" ", badge);
+    }
+
     const minecraft = document.createElement("span");
-    minecraft.textContent = player.minecraft_username || "Minecraft adı eklenmedi";
+    minecraft.textContent =
+      player.minecraft_username || "Minecraft adı eklenmedi";
 
     info.append(username, minecraft);
-
     row.append(avatar, info);
     list.appendChild(row);
   });
@@ -2376,9 +2402,11 @@ async function loadPlayers() {
 
 /* OYUNCU ARAMA */
 const playerSearchInput = document.getElementById("playerSearch");
+
 if (playerSearchInput) {
   playerSearchInput.addEventListener("input", () => {
     const query = playerSearchInput.value.trim().toLocaleLowerCase("tr-TR");
+
     document.querySelectorAll("#playerList .player").forEach(card => {
       const content = card.textContent.toLocaleLowerCase("tr-TR");
       card.style.display = content.includes(query) ? "" : "none";
